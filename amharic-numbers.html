@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Amharic Numbers Converter — Words & Ethiopic Numerals | EthioSync</title>
 <meta name="description" content="Convert ordinary numbers into Amharic words or Ethiopic numerals.">
 <link rel="canonical" href="https://ethiosync.cyou/amharic-numbers.html">
@@ -67,7 +68,7 @@
       <a href="about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic" title="Switch to Amharic">አማ</button>
+      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic (አማ)" title="Switch to Amharic">አማ</button>
       <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
       <button class="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
     </div>
@@ -89,10 +90,10 @@
   <a href="blog.html">Blog</a>
   <a href="games.html">Games</a>
   <a href="about.html">About EthioSync</a>
-  <nav class="mobile-app-links" aria-label="Download EthioSync app">
+  <nav class="mobile-app-links" aria-label="EthioSync app options">
     <a href="app.html#playstore" aria-label="EthioSync on Google Play" title="Google Play"><i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
     <a href="app.html#github" aria-label="EthioSync on GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-    <a href="app.html#direct-apk" aria-label="Download EthioSync APK" title="Direct APK"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+    <a href="app.html#direct-apk" aria-label="EthioSync Android app status" title="Android app status"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
   </nav>
 </div>
 
@@ -119,7 +120,7 @@
         <input type="number" id="num-input" class="form-control" min="0" max="999999999" placeholder="2017">
       </div>
       <button class="btn btn-primary" id="num-convert"><i class="fa-solid fa-calculator"></i> Convert</button>
-      <div class="result-box" id="num-result"></div>
+      <div class="result-box" role="status" aria-live="polite" id="num-result"></div>
     </div>
     <div class="panel info-accordion">
       <h2>About Ethiopic numerals</h2>
@@ -154,7 +155,7 @@
         </div>
       </div>
       <div>
-        <h4>Quick Links</h4>
+        <h2>Quick Links</h2>
         <ul>
           <li><a href="index.html#all-tools">All Tools</a></li>
           <li><a href="ethiopian-date-converter.html">Date Converter</a></li>
@@ -168,7 +169,7 @@
         </ul>
       </div>
       <div>
-        <h4>Top Tools</h4>
+        <h2>Top Tools</h2>
         <ul>
           <li><a href="ethiopian-calendar.html">Ethiopian Calendar</a></li>
           <li><a href="ethiopian-holidays.html">Holidays &amp; Fasting</a></li>
@@ -178,11 +179,11 @@
         </ul>
       </div>
       <div>
-        <h4>About</h4>
+        <h2>About</h2>
         <ul class="footer-contact">
-          <li><i class="fa-solid fa-envelope"></i> EthioSync@alchosting.xyz</li>
+          <li><i class="fa-solid fa-envelope"></i> hello@ethiosync.cyou</li>
           <li><i class="fa-solid fa-location-dot"></i> Ethiopia</li>
-          <li><i class="fa-solid fa-shield-halved"></i> 100% client-side processing</li>
+          <li><i class="fa-solid fa-shield-halved"></i> Local-first tools</li>
         </ul>
         <a href="about.html" class="btn btn-soft btn-sm" style="margin-top:6px;">Learn more <i class="fa-solid fa-arrow-right"></i></a>
       </div>
@@ -190,7 +191,7 @@
     <div class="footer-stats">
       <div><strong>13+</strong><span>Free Tools</span></div>
       <div><strong>4</strong><span>Categories</span></div>
-      <div><strong>100%</strong><span>Private</span></div>
+      <div><strong>Local</strong><span>First</span></div>
       <div><strong>0</strong><span>Ads Interrupting</span></div>
     </div>
     <div class="footer-bottom">
@@ -217,13 +218,16 @@ function amharicWords(n){if(n===0)return 'ዜሮ';var parts=[],mill=Math.floor(n
 var GE_DIG=['','፩','፪','፫','፬','፭','፮','፯','፰','፱'],GE_TEN=['','፲','፳','፴','፵','፶','፷','፸','፹','፺'];
 function geezBelow100(n){return GE_TEN[Math.floor(n/10)]+GE_DIG[n%10];}
 function geezBelow10000(n){var h=Math.floor(n/100),r=n%100;return (h?(h===1?'፻':geezBelow100(h)+'፻'):'')+(r?geezBelow100(r):'');}
-function geezNumber(n){if(n===0)return 'No traditional zero symbol';var groups=[];while(n>0){groups.unshift(n%10000);n=Math.floor(n/10000);}var out='';groups.forEach(function(g,i){if(!g)return;var power=groups.length-i-1,prefix=geezBelow10000(g);if(g===1&&power>0)prefix='';out+=prefix+'፼'.repeat(power);});return out;}
-document.getElementById('num-convert').onclick=function(){
- var el=document.getElementById('num-input'),n=Number(el.value),o=document.getElementById('num-result');
- if(!Number.isInteger(n)||n<0||n>999999999){o.innerHTML='<span class="EthioSync-error">Enter a whole number from 0 to 999,999,999.</span>';return;}
- o.innerHTML='<strong>'+n.toLocaleString()+'</strong><br>Amharic words: <span lang="am">'+amharicWords(n)+'</span><br>Ethiopic numerals: <span lang="am">'+geezNumber(n)+'</span>';
-};
-document.getElementById('num-convert').click();
+function geezNumber(n){if(n===0)return '';var groups=[];while(n>0){groups.unshift(n%10000);n=Math.floor(n/10000);}var out='';groups.forEach(function(g,i){if(!g)return;var power=groups.length-i-1,prefix=geezBelow10000(g);if(g===1&&power>0)prefix='';out+=prefix+'፼'.repeat(power);});return out;}
+function renderNumber(){
+ var el=document.getElementById('num-input'),n=Number(el.value),o=document.getElementById('num-result'),am=document.documentElement.lang==='am';
+ if(!Number.isInteger(n)||n<0||n>999999999){o.innerHTML='<span class="EthioSync-error">'+(am?'ከ0 እስከ 999,999,999 ያለ ሙሉ ቁጥር ያስገቡ።':'Enter a whole number from 0 to 999,999,999.')+'</span>';return;}
+ var traditional=n===0?(am?'ባህላዊ የዜሮ ምልክት የለም':'No traditional zero symbol'):geezNumber(n);
+ o.innerHTML='<strong>'+n.toLocaleString()+'</strong><br>'+(am?'የአማርኛ ቃላት':'Amharic words')+': <span lang="am">'+amharicWords(n)+'</span><br>'+(am?'የኢትዮጵያ አሃዞች':'Ethiopic numerals')+': <span lang="am">'+traditional+'</span>';
+}
+document.getElementById('num-convert').onclick=renderNumber;
+document.addEventListener('ethiosync:languagechange',renderNumber);
+renderNumber();
 </script>
 </body>
 </html>

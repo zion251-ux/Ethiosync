@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Ethiopian Age Calculator — Exact Age from Ethiopian Birth Date | EthioSync</title>
 <meta name="description" content="Calculate an exact age from an Ethiopian birth date, with the Gregorian equivalent and total days lived.">
 <link rel="canonical" href="https://ethiosync.cyou/ethiopian-age-calculator.html">
@@ -67,7 +68,7 @@
       <a href="about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic" title="Switch to Amharic">አማ</button>
+      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic (አማ)" title="Switch to Amharic">አማ</button>
       <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
       <button class="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
     </div>
@@ -88,10 +89,10 @@
   <a href="blog.html">Blog</a>
   <a href="games.html">Games</a>
   <a href="about.html">About EthioSync</a>
-  <nav class="mobile-app-links" aria-label="Download EthioSync app">
+  <nav class="mobile-app-links" aria-label="EthioSync app options">
     <a href="app.html#playstore" aria-label="EthioSync on Google Play" title="Google Play"><i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
     <a href="app.html#github" aria-label="EthioSync on GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-    <a href="app.html#direct-apk" aria-label="Download EthioSync APK" title="Direct APK"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+    <a href="app.html#direct-apk" aria-label="EthioSync Android app status" title="Android app status"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
   </nav>
 </div>
 
@@ -119,7 +120,7 @@
         <div class="field-group"><label for="age-d">Birth day</label><input type="number" id="age-d" class="form-control" min="1" max="30" placeholder="1"></div>
       </div>
       <button class="btn btn-primary" id="age-calc"><i class="fa-solid fa-calculator"></i> Calculate Age</button>
-      <div class="result-box" id="age-result"></div>
+      <div class="result-box" role="status" aria-live="polite" id="age-result"></div>
     </div>
     <div class="panel info-accordion">
       <h2>How age is calculated</h2>
@@ -154,7 +155,7 @@
         </div>
       </div>
       <div>
-        <h4>Quick Links</h4>
+        <h2>Quick Links</h2>
         <ul>
           <li><a href="index.html#all-tools">All Tools</a></li>
           <li><a href="ethiopian-date-converter.html">Date Converter</a></li>
@@ -168,7 +169,7 @@
         </ul>
       </div>
       <div>
-        <h4>Top Tools</h4>
+        <h2>Top Tools</h2>
         <ul>
           <li><a href="ethiopian-calendar.html">Ethiopian Calendar</a></li>
           <li><a href="ethiopian-holidays.html">Holidays &amp; Fasting</a></li>
@@ -178,11 +179,11 @@
         </ul>
       </div>
       <div>
-        <h4>About</h4>
+        <h2>About</h2>
         <ul class="footer-contact">
-          <li><i class="fa-solid fa-envelope"></i> EthioSync@alchosting.xyz</li>
+          <li><i class="fa-solid fa-envelope"></i> hello@ethiosync.cyou</li>
           <li><i class="fa-solid fa-location-dot"></i> Ethiopia</li>
-          <li><i class="fa-solid fa-shield-halved"></i> 100% client-side processing</li>
+          <li><i class="fa-solid fa-shield-halved"></i> Local-first tools</li>
         </ul>
         <a href="about.html" class="btn btn-soft btn-sm" style="margin-top:6px;">Learn more <i class="fa-solid fa-arrow-right"></i></a>
       </div>
@@ -190,7 +191,7 @@
     <div class="footer-stats">
       <div><strong>13+</strong><span>Free Tools</span></div>
       <div><strong>4</strong><span>Categories</span></div>
-      <div><strong>100%</strong><span>Private</span></div>
+      <div><strong>Local</strong><span>First</span></div>
       <div><strong>0</strong><span>Ads Interrupting</span></div>
     </div>
     <div class="footer-bottom">
@@ -209,17 +210,20 @@
 <script src="js/language.js"></script>
 <script>
 ET_MONTHS.forEach(function(x,i){document.getElementById('age-m').add(new Option((i+1)+'. '+x[0]+' · '+x[1],i+1));});
-document.getElementById('age-calc').onclick=function(){
+function isAm(){return document.documentElement.lang==='am';}
+function renderAge(){
  var y=Number(document.getElementById('age-y').value),m=Number(document.getElementById('age-m').value),d=Number(document.getElementById('age-d').value),o=document.getElementById('age-result');
- if(!etValidEth(y,m,d)){o.innerHTML='<span class="EthioSync-error">Enter a valid Ethiopian birth date.</span>';return;}
+ if(!etValidEth(y,m,d)){o.innerHTML='<span class="EthioSync-error">'+(isAm()?'ትክክለኛ የኢትዮጵያ የልደት ቀን ያስገቡ።':'Enter a valid Ethiopian birth date.')+'</span>';return;}
  var j=etEthToJdn(y,m,d),g=etJdnToGreg(j),t=etEatToday(),tj=etGregToJdn(t.year,t.month,t.day);
- if(j>tj){o.innerHTML='<span class="EthioSync-error">The birth date is in the future.</span>';return;}
+ if(j>tj){o.innerHTML='<span class="EthioSync-error">'+(isAm()?'የልደት ቀኑ በወደፊት ነው።':'The birth date is in the future.')+'</span>';return;}
  var yy=t.year-g.year,mm=t.month-g.month,dd=t.day-g.day;
  if(dd<0){var prevMonth=t.month===1?12:t.month-1,prevYear=t.month===1?t.year-1:t.year;dd+=new Date(Date.UTC(prevYear,prevMonth,0)).getUTCDate();mm--;}
  if(mm<0){mm+=12;yy--;}
  var totalDays=tj-j;
- o.innerHTML='<strong>Age: '+yy+' years, '+mm+' months, '+dd+' days</strong><br>Born (Gregorian): '+etFmtGreg(g)+'<br>Total days lived: '+totalDays.toLocaleString();
-};
+ o.innerHTML='<strong>'+(isAm()?'ዕድሜ':'Age')+': '+yy+' '+(isAm()?'ዓመታት':'years')+', '+mm+' '+(isAm()?'ወራት':'months')+', '+dd+' '+(isAm()?'ቀናት':'days')+'</strong><br>'+(isAm()?'የተወለዱበት (ግሪጎሪያን)':'Born (Gregorian)')+': '+etFmtGreg(g)+'<br>'+(isAm()?'ጠቅላላ የኖሩበት ቀናት':'Total days lived')+': '+totalDays.toLocaleString();
+}
+document.getElementById('age-calc').onclick=renderAge;
+document.addEventListener('ethiosync:languagechange',function(){if(document.getElementById('age-result').innerHTML)renderAge();});
 </script>
 </body>
 </html>

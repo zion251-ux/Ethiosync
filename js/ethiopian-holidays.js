@@ -18,8 +18,10 @@ function getNineveh(year){
  var bealeMetqi=etEthToJdn(year,metqi>14?1:2,metqi);
  var weekday=etJdnToGreg(bealeMetqi),jsDay=new Date(Date.UTC(weekday.year,weekday.month-1,weekday.day)).getUTCDay();
  var tewsak={0:7,1:6,2:5,3:4,4:3,5:2,6:8}[jsDay];
- var mebajaHamer=(metqi+tewsak)%30||30;
- return {jdn:etEthToJdn(year,metqi>14?5:6,mebajaHamer),ameteAlem:ameteAlem,medeb:medeb,wenber:wenber,abektie:abektie,metqi:metqi,mebajaHamer:mebajaHamer};
+ var metqiWithTewsak=metqi+tewsak,mebajaHamer=metqiWithTewsak%30||30;
+ /* Nineveh advances one Ethiopian month when Metqi + Tewsak crosses day 30. */
+ var ninevehMonth=(metqi>14?5:6)+(metqiWithTewsak>30?1:0);
+ return {jdn:etEthToJdn(year,ninevehMonth,mebajaHamer),ameteAlem:ameteAlem,medeb:medeb,wenber:wenber,abektie:abektie,metqi:metqi,mebajaHamer:mebajaHamer};
 }
 function event(id,en,am,type,start,end,closed,certainty,enNote,amNote){
  return {id:id,en:en,am:am,type:type,start:start,end:end==null?start:end,closed:!!closed,certainty:certainty||'fixed',enNote:enNote||'',amNote:amNote||''};

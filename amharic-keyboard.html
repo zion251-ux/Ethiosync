@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Amharic Keyboard — Type Amharic Online Free | EthioSync</title>
 <meta name="description" content="Type Amharic text from any desktop or mobile device with a simple online keyboard. No font installs needed.">
 <link rel="canonical" href="https://ethiosync.cyou/amharic-keyboard.html">
@@ -67,7 +68,7 @@
       <a href="about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic" title="Switch to Amharic">አማ</button>
+      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic (አማ)" title="Switch to Amharic">አማ</button>
       <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
       <button class="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
     </div>
@@ -89,10 +90,10 @@
   <a href="blog.html">Blog</a>
   <a href="games.html">Games</a>
   <a href="about.html">About EthioSync</a>
-  <nav class="mobile-app-links" aria-label="Download EthioSync app">
+  <nav class="mobile-app-links" aria-label="EthioSync app options">
     <a href="app.html#playstore" aria-label="EthioSync on Google Play" title="Google Play"><i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
     <a href="app.html#github" aria-label="EthioSync on GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-    <a href="app.html#direct-apk" aria-label="Download EthioSync APK" title="Direct APK"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+    <a href="app.html#direct-apk" aria-label="EthioSync Android app status" title="Android app status"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
   </nav>
 </div>
 
@@ -166,7 +167,7 @@
         </div>
       </div>
       <div>
-        <h4>Quick Links</h4>
+        <h2>Quick Links</h2>
         <ul>
           <li><a href="index.html#all-tools">All Tools</a></li>
           <li><a href="ethiopian-date-converter.html">Date Converter</a></li>
@@ -180,7 +181,7 @@
         </ul>
       </div>
       <div>
-        <h4>Top Tools</h4>
+        <h2>Top Tools</h2>
         <ul>
           <li><a href="ethiopian-calendar.html">Ethiopian Calendar</a></li>
           <li><a href="ethiopian-holidays.html">Holidays &amp; Fasting</a></li>
@@ -190,11 +191,11 @@
         </ul>
       </div>
       <div>
-        <h4>About</h4>
+        <h2>About</h2>
         <ul class="footer-contact">
-          <li><i class="fa-solid fa-envelope"></i> EthioSync@alchosting.xyz</li>
+          <li><i class="fa-solid fa-envelope"></i> hello@ethiosync.cyou</li>
           <li><i class="fa-solid fa-location-dot"></i> Ethiopia</li>
-          <li><i class="fa-solid fa-shield-halved"></i> 100% client-side processing</li>
+          <li><i class="fa-solid fa-shield-halved"></i> Local-first tools</li>
         </ul>
         <a href="about.html" class="btn btn-soft btn-sm" style="margin-top:6px;">Learn more <i class="fa-solid fa-arrow-right"></i></a>
       </div>
@@ -202,7 +203,7 @@
     <div class="footer-stats">
       <div><strong>13+</strong><span>Free Tools</span></div>
       <div><strong>4</strong><span>Categories</span></div>
-      <div><strong>100%</strong><span>Private</span></div>
+      <div><strong>Local</strong><span>First</span></div>
       <div><strong>0</strong><span>Ads Interrupting</span></div>
     </div>
     <div class="footer-bottom">
@@ -224,14 +225,15 @@ var ET_ROWS=[["ሀ","ሁ","ሂ","ሃ","ሄ","ህ","ሆ"],["ሐ","ሑ","ሒ","ሓ
 (function(){
 var area=document.getElementById('am-text'),sel=document.getElementById('am-group'),keys=document.getElementById('am-keys'),status=document.getElementById('am-status');
 ET_ROWS.forEach(function(r,i){sel.add(new Option(r[0]+' — '+r.join(' '),i));});
-sel.add(new Option('Punctuation and numerals',ET_ROWS.length));
+sel.add(new Option(document.documentElement.lang==='am'?'ስዕለ ቃላት እና አሃዞች':'Punctuation and numerals',ET_ROWS.length));
 function insert(v){var s=area.selectionStart,e=area.selectionEnd;area.value=area.value.slice(0,s)+v+area.value.slice(e);area.focus();area.selectionStart=area.selectionEnd=s+v.length;}
-function draw(){keys.innerHTML='';var i=Number(sel.value),chars=i<ET_ROWS.length?ET_ROWS[i]:['፡','።','፣','፤','፥','፦','፧','፩','፪','፫','፬','፭','፮','፯','፰','፱','፲','፳','፻','፼'];chars.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-label','Insert '+c);b.onclick=function(){insert(c);};keys.appendChild(b);});}
+function draw(){keys.innerHTML='';var i=Number(sel.value),chars=i<ET_ROWS.length?ET_ROWS[i]:['፡','።','፣','፤','፥','፦','፧','፩','፪','፫','፬','፭','፮','፯','፰','፱','፲','፳','፻','፼'];chars.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-label',(document.documentElement.lang==='am'?'አስገባ ':'Insert ')+c);b.onclick=function(){insert(c);};keys.appendChild(b);});}
 sel.onchange=draw;
 document.getElementById('am-space').onclick=function(){insert(' ');};
 document.getElementById('am-back').onclick=function(){var s=area.selectionStart,e=area.selectionEnd;if(s===e&&s>0){area.value=area.value.slice(0,s-1)+area.value.slice(s);area.selectionStart=area.selectionEnd=s-1;}else if(s!==e){area.value=area.value.slice(0,s)+area.value.slice(e);area.selectionStart=area.selectionEnd=s;}area.focus();};
-document.getElementById('am-copy').onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(area.value).then(function(){status.textContent='Text copied.';}).catch(function(){area.select();status.textContent='Text selected. Use your device’s copy command.';});}else{area.select();status.textContent='Text selected. Use your device’s copy command.';}};
-document.getElementById('am-clear').onclick=function(){if(area.value&&!confirm('Clear all text?'))return;area.value='';area.focus();status.textContent='Text cleared.';};
+document.getElementById('am-copy').onclick=function(){var am=document.documentElement.lang==='am',copied=am?'ጽሑፉ ተቀድቷል።':'Text copied.',selected=am?'ጽሑፉ ተመርጧል። የመሣሪያዎን የቅጂ ትእዛዝ ይጠቀሙ።':'Text selected. Use your device’s copy command.';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(area.value).then(function(){status.textContent=copied;}).catch(function(){area.select();status.textContent=selected;});}else{area.select();status.textContent=selected;}};
+document.getElementById('am-clear').onclick=function(){var am=document.documentElement.lang==='am';if(area.value&&!confirm(am?'ሁሉንም ጽሑፍ አጽዳ?':'Clear all text?'))return;area.value='';area.focus();status.textContent=am?'ጽሑፉ ጠፍቷል።':'Text cleared.';};
+document.addEventListener('ethiosync:languagechange',function(){draw();status.textContent='';});
 draw();
 })();
 </script>

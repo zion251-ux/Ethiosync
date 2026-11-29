@@ -282,7 +282,9 @@ html[data-theme="dark"] .tool-card .open-link{ color:#c7c3ff; }
 /* ---------- Footer ---------- */
 .site-footer{ background:var(--ink-950); color:#c3c9ea; padding:64px 0 0; }
 .footer-grid{ display:grid; grid-template-columns:2fr 1fr 1fr 1.2fr; gap:36px; padding-bottom:44px; border-bottom:1px solid rgba(255,255,255,.08); }
-.footer-grid h4{ color:#fff; font-size:.95rem; margin-bottom:16px; }
+.footer-grid h2{ color:#fff; font-size:.95rem; margin-bottom:16px; }
+.site-footer .btn-soft{ color:#c7c3ff; background:rgba(139,123,255,.16); }
+.site-footer .btn-soft:hover{ color:#fff; background:rgba(139,123,255,.28); }
 .footer-grid p{ font-size:.88rem; color:#9aa3c9; }
 .footer-grid li{ margin-bottom:10px; font-size:.88rem; }
 .footer-grid a:hover{ color:#fff; }
@@ -542,9 +544,10 @@ html[data-theme="dark"] .mobile-nav .m-sub a i{
   .site-header > .container { width:calc(100% - 22px); }
   .site-header .header-actions { gap:6px; }
   .site-header .theme-toggle, .site-header .nav-toggle,
-  .site-header .language-select { height:38px; }
-  .site-header .theme-toggle, .site-header .nav-toggle { width:38px; }
+  .site-header .language-select { min-height:44px; }
+  .site-header .theme-toggle, .site-header .nav-toggle { width:44px; min-width:44px; }
   .language-select { min-width:56px; padding:0 6px; }
+  .chip,.search-shell input,.search-shell button,.btn-sm{ min-height:44px; }
 }
 /* ---------- Bilingual controls & accessibility ---------- */
 .language-control{position:relative;display:inline-flex;align-items:center;min-height:44px}

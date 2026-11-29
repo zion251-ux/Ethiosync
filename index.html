@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9599858635818382"
      crossorigin="anonymous"></script>
   
@@ -12,7 +13,7 @@
 <link rel="canonical" href="https://ethiosync.cyou/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="EthioSync — Ethiopian Calendar, Amharic Tools &amp; Free Calculators">
-<meta property="og:description" content="13+ fast, free, no-signup tools: Ethiopian calendar &amp; date tools, Amharic utilities, finance calculators, a currency converter and references — all running privately in your browser.">
+<meta property="og:description" content="13+ fast, free, no-signup tools: Ethiopian calendar &amp; date tools, Amharic utilities, finance calculators, a reference-rate currency converter and local-first resources.">
 <meta property="og:url" content="https://ethiosync.cyou/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://ethiosync.cyou/images/ethiosync-social.png">
@@ -70,7 +71,7 @@
       <a href="about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic" title="Switch to Amharic">አማ</button>
+      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic (አማ)" title="Switch to Amharic">አማ</button>
       <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
       <button class="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
     </div>
@@ -91,10 +92,10 @@
   <a href="blog.html">Blog</a>
   <a href="games.html">Games</a>
   <a href="about.html">About EthioSync</a>
-  <nav class="mobile-app-links" aria-label="Download EthioSync app">
+  <nav class="mobile-app-links" aria-label="EthioSync app options">
     <a href="app.html#playstore" aria-label="EthioSync on Google Play" title="Google Play"><i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
     <a href="app.html#github" aria-label="EthioSync on GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-    <a href="app.html#direct-apk" aria-label="Download EthioSync APK" title="Direct APK"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+    <a href="app.html#direct-apk" aria-label="EthioSync Android app status" title="Android app status"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
   </nav>
 </div>
 
@@ -102,7 +103,7 @@
   <div class="container hero-inner">
     <span class="eyebrow"><i class="fa-solid fa-bolt"></i> 13+ tools · 100% free · runs in your browser</span>
     <h1>Every Ethiopian date, tool <span class="grad-text">&amp; resource.</span></h1>
-    <p class="lead">EthioSync brings the Ethiopian calendar, Amharic utilities, local calculators and cultural references together in one fast, clutter-free toolbox — no installs, no sign-up, no data leaving your device.</p>
+    <p class="lead">EthioSync brings the Ethiopian calendar, Amharic utilities, local calculators and cultural references together in one fast, clutter-free toolbox — no installs and no sign-up. Most calculations run locally in your browser.</p>
     <form class="search-shell" role="search" id="hero-search-form">
       <i class="fa-solid fa-magnifying-glass" style="color:#9aa3c9;margin-left:6px;"></i>
       <label for="hero-search" class="visually-hidden">Search tools</label>
@@ -112,7 +113,7 @@
     <div class="hero-stats">
       <div><strong>13+</strong><span>Free Tools</span></div>
       <div><strong>0</strong><span>Sign-ups Required</span></div>
-      <div><strong>100%</strong><span>Client-Side &amp; Private</span></div>
+      <div><strong>Local</strong><span>First Tools</span></div>
       <div><strong>4</strong><span>Categories</span></div>
     </div>
   </div>
@@ -124,20 +125,20 @@
       <div class="text-center" style="max-width:640px;margin:0 auto 8px;">
         <span class="eyebrow">Browse the toolbox</span>
         <h2 style="margin-top:14px;">All Tools</h2>
-        <p style="color:var(--text-dim);">Pick a category or search above — every tool opens in one click, works instantly, and never uploads your data to a server.</p>
+        <p style="color:var(--text-dim);">Pick a category or search above — every tool opens in one click. Local calculations stay in your browser; the currency converter contacts Frankfurter for reference rates.</p>
       </div>
 
-      <div class="filter-bar" role="tablist" aria-label="Tool categories">
-        <button class="chip active" data-cat="all" role="tab">✨ All Tools</button>
-        <button class="chip" data-cat="calendar" role="tab"><i class="fa-solid fa-calendar-days"></i> Calendar</button>
-        <button class="chip" data-cat="language" role="tab"><i class="fa-solid fa-language"></i> Amharic &amp; Language</button>
-        <button class="chip" data-cat="finance" role="tab"><i class="fa-solid fa-calculator"></i> Finance &amp; Work</button>
-        <button class="chip" data-cat="reference" role="tab"><i class="fa-solid fa-book-open"></i> Reference</button>
+      <div class="filter-bar" role="group" aria-label="Tool categories">
+        <button class="chip active" data-cat="all">✨ All Tools</button>
+        <button class="chip" data-cat="calendar"><i class="fa-solid fa-calendar-days"></i> Calendar</button>
+        <button class="chip" data-cat="language"><i class="fa-solid fa-language"></i> Amharic &amp; Language</button>
+        <button class="chip" data-cat="finance"><i class="fa-solid fa-calculator"></i> Finance &amp; Work</button>
+        <button class="chip" data-cat="reference"><i class="fa-solid fa-book-open"></i> Reference</button>
       </div>
 
       <div class="tools-grid" id="tools-grid">
 
-        <a class="tool-card" href="ethiopian-calendar.html" data-cat="calendar" data-name="Ethiopian Calendar" data-desc="current ethiopian month date year 13 months pagume">
+        <a class="tool-card" href="ethiopian-calendar.html" data-cat="calendar" data-name="Ethiopian Calendar" data-name-am="የኢትዮጵያ ቀን መቁጠሪያ" data-desc-am="የኢትዮጵያ ቀን ወር ዓመት 13 ወራት ጳጉሜ" data-desc="current ethiopian month date year 13 months pagume">
           <span class="cat-badge">Calendar</span>
           <span class="tool-icon"><i class="fa-solid fa-calendar-days"></i></span>
           <h3>Ethiopian Calendar</h3>
@@ -145,7 +146,7 @@
           <span class="open-link">Open tool <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
-        <a class="tool-card" href="ethiopian-date-converter.html" data-cat="calendar" data-name="Ethiopian Date Converter" data-desc="convert ethiopian gregorian date calendar">
+        <a class="tool-card" href="ethiopian-date-converter.html" data-cat="calendar" data-name="Ethiopian Date Converter" data-name-am="የኢትዮጵያ ቀን መቀየሪያ" data-desc-am="ቀን መቀየሪያ ኢትዮጵያ ግሪጎሪያን" data-desc="convert ethiopian gregorian date calendar">
           <span class="cat-badge">Calendar</span>
           <span class="tool-icon"><i class="fa-solid fa-right-left"></i></span>
           <h3>Ethiopian Date Converter</h3>
@@ -153,7 +154,7 @@
           <span class="open-link">Open tool <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
-        <a class="tool-card" href="ethiopian-age-calculator.html" data-cat="calendar" data-name="Ethiopian Age Calculator" data-desc="exact age ethiopian birth date zodiac">
+        <a class="tool-card" href="ethiopian-age-calculator.html" data-cat="calendar" data-name="Ethiopian Age Calculator" data-name-am="የኢትዮጵያ ዕድሜ ካልኩሌተር" data-desc-am="ዕድሜ የልደት ቀን" data-desc="exact age ethiopian birth date zodiac">
           <span class="cat-badge">Calendar</span>
           <span class="tool-icon"><i class="fa-solid fa-cake-candles"></i></span>
           <h3>Ethiopian Age Calculator</h3>
@@ -161,7 +162,7 @@
           <span class="open-link">Open tool <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
-        <a class="tool-card" href="ethiopian-holidays.html" data-cat="calendar" data-name="Holidays and Fasting Calendar" data-desc="public holidays fasting enkutatash meskel genna timket">
+        <a class="tool-card" href="ethiopian-holidays.html" data-cat="calendar" data-name="Holidays and Fasting Calendar" data-name-am="በዓላትና ጾሞች ቀን መቁጠሪያ" data-desc-am="በዓላት ጾም እንቁጣጣሽ መስቀል ገና ጥምቀት ፋሲካ" data-desc="public holidays fasting enkutatash meskel genna timket">
           <span class="cat-badge">Calendar</span>
           <span class="tool-icon"><i class="fa-solid fa-star-and-crescent"></i></span>
           <h3>Holidays &amp; Fasting Calendar</h3>
@@ -169,7 +170,7 @@
           <span class="open-link">Open tool <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
-        <a class="tool-card" href="amharic-keyboard.html" data-cat="language" data-name="Amharic Keyboard" data-desc="type amharic fidel online keyboard">
+        <a class="tool-card" href="amharic-keyboard.html" data-cat="language" data-name="Amharic Keyboard" data-name-am="አማርኛ ኪቦርድ" data-desc-am="አማርኛ ፊደል መተየቢያ" data-desc="type amharic fidel online keyboard">
           <span class="cat-badge">Language</span>
           <span class="tool-icon"><i class="fa-solid fa-keyboard"></i></span>
           <h3>Amharic Keyboard</h3>
@@ -177,7 +178,7 @@
           <span class="open-link">Open tool <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
-        <a class="tool-card" href="amharic-numbers.html" data-cat="language" data-name="Amharic Numbers Converter" data-desc="numbers amharic words ethiopic numerals convert">
+        <a class="tool-card" href="amharic-numbers.html" data-cat="language" data-name="Amharic Numbers Converter" data-name-am="አማርኛ ቁጥሮች መቀየሪያ" data-desc-am="ቁጥር አማርኛ ቃላት የኢትዮጵያ አሃዞች" data-desc="numbers amharic words ethiopic numerals convert">
           <span class="cat-badge">Language</span>
           <span class="tool-icon"><i class="fa-solid fa-list-ol"></i></span>
           <h3>Amharic Numbers Converter</h3>
@@ -185,7 +186,7 @@
           <span class="open-link">Open tool <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
-        <a class="tool-card" href="amharic-text-tools.html" data-cat="language" data-name="Amharic Text Tools" data-desc="amharic text sort clean phonetic language reference">
+        <a class="tool-card" href="amharic-text-tools.html" data-cat="language" data-name="Amharic Text Tools" data-name-am="አማርኛ ጽሑፍ መሣሪያዎች" data-desc-am="አማርኛ ጽሑፍ ማደራጃ ማጽጃ" data-desc="amharic text sort clean phonetic language reference">
           <span class="cat-badge">Language</span>
           <span class="tool-icon"><i class="fa-solid fa-font"></i></span>
           <h3>Amharic Text Tools</h3>
@@ -193,7 +194,7 @@
           <span class="open-link">Open tool <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
-        <a class="tool-card" href="ethiopia-income-tax-calculator.html" data-cat="finance" data-name="Income Tax Calculator" data-desc="ethiopia employment income tax payroll deductions bands">
+        <a class="tool-card" href="ethiopia-income-tax-calculator.html" data-cat="finance" data-name="Income Tax Calculator" data-name-am="የገቢ ግብር ካልኩሌተር" data-desc-am="ኢትዮጵያ ሥራ ገቢ ግብር ደመወዝ" data-desc="ethiopia employment income tax payroll deductions bands">
           <span class="cat-badge">Finance</span>
           <span class="tool-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
           <h3>Income Tax Calculator</h3>
@@ -201,7 +202,7 @@
           <span class="open-link">Open tool <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
-        <a class="tool-card" href="ethiopia-overtime-calculator.html" data-cat="finance" data-name="Overtime Pay Calculator" data-desc="overtime pay hourly rate hours compensation">
+        <a class="tool-card" href="ethiopia-overtime-calculator.html" data-cat="finance" data-name="Overtime Pay Calculator" data-name-am="የተጨማሪ ሥራ ክፍያ ካልኩሌተር" data-desc-am="ተጨማሪ ሥራ ሰዓት ክፍያ" data-desc="overtime pay hourly rate hours compensation">
           <span class="cat-badge">Finance</span>
           <span class="tool-icon"><i class="fa-solid fa-business-time"></i></span>
           <h3>Overtime Pay Calculator</h3>
@@ -209,15 +210,15 @@
           <span class="open-link">Open tool <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
-        <a class="tool-card" href="currency-converter.html" data-cat="finance" data-name="Currency Converter" data-desc="currency exchange rate converter forex usd eur etb live">
+        <a class="tool-card" href="currency-converter.html" data-cat="finance" data-name="Currency Converter" data-name-am="ገንዘብ መቀየሪያ" data-desc-am="ምንዛሬ ዶላር ብር" data-desc="currency converter dated reference exchange rates usd eur etb">
           <span class="cat-badge">Finance</span>
           <span class="tool-icon"><i class="fa-solid fa-money-bill-transfer"></i></span>
           <h3>Currency Converter</h3>
-          <p>Convert between 200+ world currencies using live exchange rates from the free Frankfurter API.</p>
+          <p>Convert supported currencies using dated reference rates from the free Frankfurter API.</p>
           <span class="open-link">Open tool <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
-        <a class="tool-card" href="ethiopia-annual-leave-calculator.html" data-cat="finance" data-name="Annual Leave Calculator" data-desc="annual leave entitlement employment ethiopia">
+        <a class="tool-card" href="ethiopia-annual-leave-calculator.html" data-cat="finance" data-name="Annual Leave Calculator" data-name-am="ዓመታዊ ዕረፍት ካልኩሌተር" data-desc-am="ዓመታዊ ዕረፍት ሥራ" data-desc="annual leave entitlement employment ethiopia">
           <span class="cat-badge">Finance</span>
           <span class="tool-icon"><i class="fa-solid fa-umbrella-beach"></i></span>
           <h3>Annual Leave Calculator</h3>
@@ -225,7 +226,7 @@
           <span class="open-link">Open tool <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
-        <a class="tool-card" href="time-in-ethiopia.html" data-cat="reference" data-name="Time in Ethiopia" data-desc="east africa time traditional ethiopian clock utc+3">
+        <a class="tool-card" href="time-in-ethiopia.html" data-cat="reference" data-name="Time in Ethiopia" data-name-am="በኢትዮጵያ ሰዓት" data-desc-am="የኢትዮጵያ ሰዓት ባህላዊ ሰዓት" data-desc="east africa time traditional ethiopian clock utc+3">
           <span class="cat-badge">Reference</span>
           <span class="tool-icon"><i class="fa-solid fa-clock"></i></span>
           <h3>Time in Ethiopia</h3>
@@ -233,7 +234,7 @@
           <span class="open-link">Open tool <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
-        <a class="tool-card" href="ethiopian-baby-names.html" data-cat="reference" data-name="Ethiopian Baby Names" data-desc="ethiopian amharic baby names origins meanings">
+        <a class="tool-card" href="ethiopian-baby-names.html" data-cat="reference" data-name="Ethiopian Baby Names" data-name-am="የኢትዮጵያ ሕፃናት ስሞች" data-desc-am="ኢትዮጵያ አማርኛ ስም ትርጉም" data-desc="ethiopian amharic baby names origins meanings">
           <span class="cat-badge">Reference</span>
           <span class="tool-icon"><i class="fa-solid fa-baby"></i></span>
           <h3>Ethiopian Baby Names</h3>
@@ -256,7 +257,7 @@
       <div class="text-center" style="max-width:640px;margin:0 auto 8px;">
         <span class="eyebrow">Why EthioSync</span>
         <h2 style="margin-top:14px;">Built for everyday Ethiopian calculations</h2>
-        <p style="color:var(--text-dim);">Every tool runs entirely in your browser — your dates, names and numbers never leave your device.</p>
+        <p style="color:var(--text-dim);">Most calculations run locally in your browser. Currency rates and third-party services require network requests.</p>
       </div>
       <div class="features-grid">
         <div class="feature-card">
@@ -276,8 +277,8 @@
         </div>
         <div class="feature-card">
           <span class="fico"><i class="fa-solid fa-shield-halved"></i></span>
-          <h3>Private by design</h3>
-          <p>100% client-side processing. No accounts, no tracking of your inputs, no server uploads.</p>
+          <h3>Local-first by design</h3>
+          <p>Local calculations keep entered dates, names and numbers in your browser. External services are disclosed in our privacy policy.</p>
         </div>
       </div>
     </div>
@@ -308,7 +309,7 @@
         </div>
       </div>
       <div>
-        <h4>Quick Links</h4>
+        <h2>Quick Links</h2>
         <ul>
           <li><a href="index.html#all-tools">All Tools</a></li>
           <li><a href="ethiopian-date-converter.html">Date Converter</a></li>
@@ -322,7 +323,7 @@
         </ul>
       </div>
       <div>
-        <h4>Top Tools</h4>
+        <h2>Top Tools</h2>
         <ul>
           <li><a href="ethiopian-calendar.html">Ethiopian Calendar</a></li>
           <li><a href="ethiopian-holidays.html">Holidays &amp; Fasting</a></li>
@@ -332,19 +333,19 @@
         </ul>
       </div>
       <div>
-        <h4>About</h4>
+        <h2>About</h2>
         <ul class="footer-contact">
-          <li><i class="fa-solid fa-envelope"></i> EthioSync@alchosting.xyz</li>
+          <li><i class="fa-solid fa-envelope"></i> hello@ethiosync.cyou</li>
           <li><i class="fa-solid fa-location-dot"></i> Ethiopia</li>
-          <li><i class="fa-solid fa-shield-halved"></i> 100% client-side processing</li>
+          <li><i class="fa-solid fa-shield-halved"></i> Local-first tools</li>
         </ul>
-        <a href="about.html" class="btn btn-soft btn-sm" style="margin-top:6px;">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="about.html" class="btn btn-soft btn-sm" style="margin-top:6px;" aria-label="Learn more about EthioSync">About EthioSync <i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </div>
     <div class="footer-stats">
       <div><strong>13+</strong><span>Free Tools</span></div>
       <div><strong>4</strong><span>Categories</span></div>
-      <div><strong>100%</strong><span>Private</span></div>
+      <div><strong>Local</strong><span>First</span></div>
       <div><strong>0</strong><span>Ads Interrupting</span></div>
     </div>
     <div class="footer-bottom">
