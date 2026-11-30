@@ -17,16 +17,16 @@
     'Holidays & Fasting':'በዓላት እና ጾሞች','Overtime Calculator':'የተጨማሪ ሰዓት ክፍያ አካውንተር',
     'Currency Converter':'የምንዛሬ መለወጫ','Time in Ethiopia':'በኢትዮጵያ ያለ ሰዓት','Related tools':'ተዛማጅ መሣሪያዎች',
     'Open tool':'መሣሪያውን ክፈት','Search':'ፈልግ','All rights reserved.':'መብቱ በሕግ የተጠበቀ ነው።','EthioSync. All rights reserved.':'EthioSync። መብቱ በሕግ የተጠበቀ ነው።',
-    'Ethiopia':'ኢትዮጵያ','100% client-side processing':'100% በድረ-ገጹ ውስጥ ሂደት',
+    'Ethiopia':'ኢትዮጵያ','Local-first tools':'በመጀመሪያ አካባቢያዊ የሚሠሩ መሣሪያዎች',
     'Every Ethiopian date, tool':'እያንዳንዱ የኢትዮጵያ ቀን፣ መሣሪያ','& resource.':'እና ግብዓት።',
-    'EthioSync brings the Ethiopian calendar, Amharic utilities, local calculators and cultural references together in one fast, clutter-free toolbox — no installs, no sign-up, no data leaving your device.':'EthioSync የኢትዮጵያ ቀን መቁጠሪያን፣ የአማርኛ መሣሪያዎችን፣ አካውንተሮችን እና የባሕል መመሪያዎችን በአንድ ፈጣን ጣቢያ ያዋህዳል — ማስገቢያ፣ ምዝገባ ወይም መረጃ ከመሣሪያዎ መላክ አያስፈልግም።',
-    'Browse the toolbox':'መሣሪያዎችን ያስሱ','Pick a category or search above — every tool opens in one click, works instantly, and never uploads your data to a server.':'ምድብ ይምረጡ ወይም ከላይ ይፈልጉ — እያንዳንዱ መሣሪያ በአንድ ጠቅታ ይከፈታል፣ መረጃዎም ወደ ሰርቨር አይላክም።',
+    'EthioSync brings the Ethiopian calendar, Amharic utilities, local calculators and cultural references together in one fast, clutter-free toolbox — no installs and no sign-up. Most calculations run locally in your browser.':'EthioSync የኢትዮጵያ ቀን መቁጠሪያን፣ የአማርኛ መሣሪያዎችን፣ አካውንተሮችን እና የባሕል መመሪያዎችን በአንድ ፈጣን ጣቢያ ያዋህዳል — ማስገቢያ ወይም ምዝገባ አያስፈልግም። አብዛኛዎቹ ስሌቶች በድረ-ገጹ ውስጥ ይሠራሉ።',
+    'Browse the toolbox':'መሣሪያዎችን ያስሱ','Pick a category or search above — every tool opens in one click. Local calculations stay in your browser; the currency converter contacts Frankfurter for reference rates.':'ምድብ ይምረጡ ወይም ከላይ ይፈልጉ — እያንዳንዱ መሣሪያ በአንድ ጠቅታ ይከፈታል። አካባቢያዊ ስሌቶች በድረ-ገጹ ውስጥ ይቆያሉ፤ የገንዘብ መቀየሪያው ለማጣቀሻ ተመኖች Frankfurterን ያገናኛል።',
     'Why EthioSync':'ለምን EthioSync','Built for everyday Ethiopian calculations':'ለዕለት ተዕለት የኢትዮጵያ ስሌቶች የተዘጋጀ',
-    'Every tool runs entirely in your browser — your dates, names and numbers never leave your device.':'እያንዳንዱ መሣሪያ ሙሉ በሙሉ በድረ-ገጹ ውስጥ ይሠራል — ቀኖችዎ፣ ስሞችዎ እና ቁጥሮችዎ ከመሣሪያዎ አይወጡም።',
+    'Most calculations run locally in your browser. Currency rates and third-party services require network requests.':'አብዛኛዎቹ ስሌቶች በድረ-ገጹ ውስጥ ይሠራሉ። የምንዛሬ ተመኖች እና የሶስተኛ ወገን አገልግሎቶች የድር ግንኙነት ይፈልጋሉ።',
     'Calendar-first tools':'በቀን መቁጠሪያ ላይ ያተኮሩ መሣሪያዎች','Date conversion, age calculation and holiday tracking built around the 13-month Ethiopian calendar.':'በ13 ወራት የኢትዮጵያ ቀን መቁጠሪያ ላይ የተመሠረተ የቀን መለወጫ፣ የዕድሜ ስሌት እና የበዓል ክትትል።',
     'Amharic utilities':'የአማርኛ መሣሪያዎች','Type, convert and clean Amharic text and numbers from any device — no font installs needed.':'ከማንኛውም መሣሪያ አማርኛ ጽሑፍ እና ቁጥሮችን ይጻፉ፣ ይለውጡ እና ያፅዱ — ፊደል መጫን አያስፈልግም።',
     'Work & finance':'ሥራ እና ፋይናንስ','Income tax, overtime and annual leave calculators aligned with Ethiopian employment guidance.':'ከኢትዮጵያ የሥራ መመሪያ ጋር የተጣጣሙ የገቢ ታክስ፣ ተጨማሪ ሰዓት እና ዓመታዊ ሕግ ፍቃድ አካውንተሮች።',
-    'Private by design':'ግላዊነትዎ የተጠበቀ ነው','100% client-side processing. No accounts, no tracking of your inputs, no server uploads.':'100% ሂደት በድረ-ገጹ ውስጥ ይከናወናል። መለያ አያስፈልግም፣ የሚያስገቡት መረጃ አይከታተልም፣ ወደ ሰርቨርም አይላክም።',
+    'Local-first by design':'በአካባቢያዊ ሂደት ላይ የተመሠረተ','Local calculations keep entered dates, names and numbers in your browser. External services are disclosed in our privacy policy.':'አካባቢያዊ ስሌቶች ያስገቡትን ቀኖች፣ ስሞች እና ቁጥሮች በድረ-ገጹ ውስጥ ይይዛሉ። የውጭ አገልግሎቶች በግላዊነት ፖሊሲያችን ውስጥ ተገልጠዋል።',
     'Bookmark EthioSync for your daily workflow':'EthioSyncን ለዕለት ተዕለት ሥራዎ ይምዘግቡ','13+ tools across calendar, Amharic, finance and reference categories — all in one fast, ad-light hub.':'13+ የቀን መቁጠሪያ፣ አማርኛ፣ ፋይናንስ እና ማጣቀሻ መሣሪያዎች — ሁሉም በአንድ ፈጣን ጣቢያ።',
     'Explore All Tools':'ሁሉንም መሣሪያዎች ያስሱ','No tools found':'ምንም መሣሪያ አልተገኘም','Try a different keyword or category.':'ሌላ ቃል ወይም ምድብ ይሞክሩ።',
     'Sign-ups Required':'ምዝገባ የሚያስፈልግ','Client-Side & Private':'በድረ-ገጹ እና የግል','Ads Interrupting':'እንቅፋት የሚያደርጉ ማስታወቂያዎች',
@@ -54,7 +54,7 @@
   "Text sorting, cleaning, phonetic and language-reference utilities for Amharic.": "ለአማርኛ የጽሑፍ ማደራጃ፣ ማጽጃ እና የቋንቋ ማጣቀሻ መሣሪያዎች።",
   "Estimate Ethiopian employment income tax and understand common payroll deductions.": "የኢትዮጵያ የሥራ ገቢ ታክስ ይገምቱ እና የደመወዝ ቅነሳዎችን ይረዱ።",
   "Calculate overtime compensation using hourly rate and overtime hours worked.": "በሰዓተኛ ተመን እና በተሠሩ ተጨማሪ ሰዓቶች ክፍያ ይቁጠሩ።",
-  "Convert between 200+ world currencies using live exchange rates from the free Frankfurter API.": "ከ200 በላይ የዓለም ምንዛሬዎችን በወቅታዊ ተመኖች ይለውጡ።",
+  "Convert between supported world currencies using reference exchange rates from the free Frankfurter API. No sign-up, no API key, dated reference rates.": "በሚደገፉ የዓለም ምንዛሬዎች መካከል ከነጻው Frankfurter API በማጣቀሻ ተመኖች ይለውጡ። ምዝገባ ወይም API ቁልፍ አያስፈልግም፤ ተመኖቹ ቀን አላቸው።",
   "Estimate annual leave entitlement based on Ethiopian employment guidance.": "በኢትዮጵያ የሥራ መመሪያ መሠረት የዓመታዊ ሕግ ፍቃድ ይገምቱ።",
   "Check East Africa Time and learn how Ethiopia’s traditional time system works.": "የምሥራቅ አፍሪካ ሰዓት ይመልከቱ እና ባሕላዊውን የኢትዮጵያ ሰዓት ሥርዓት ይረዱ።",
   "Explore meaningful Ethiopian and Amharic names with origins and descriptions.": "ትርጉም፣ ምንጭ እና ማብራሪያ ካላቸው የኢትዮጵያ እና የአማርኛ ስሞች ጋር ይተዋወቁ።",
@@ -156,7 +156,6 @@
   "Load more names": "ተጨማሪ ስሞች ጫን",
   "About these names": "ስለ እነዚህ ስሞች",
   "Privacy Policy": "የግላዊነት ፖሊሲ",
-  "No accounts, no tracking, no data collection.": "ምንም መለያ፣ ክትትል ወይም መረጃ ሰብሳቢ የለም።",
   "Privacy at a glance": "የግላዊነት በአጭሩ",
   "What we store": "የምንያዘው",
   "What we do not do": "የማናደርጋቸው",
@@ -169,7 +168,7 @@
   "Acceptable use": "ተቀባይነት ያለው አጠቃቀም",
   "Changes": "ለውጦች",
   "What is EthioSync?": "EthioSync ምንድን ነው?",
-  "Free Ethiopian tools, private by design.": "ነጻ የኢትዮጵያ መሣሪያዎች፣ ግላዊነትዎ የተጠበቀ ነው።",
+  "Free Ethiopian tools with local-first calculations.": "አካባቢያዊ ስሌቶች ያላቸው ነጻ የኢትዮጵያ መሣሪያዎች።",
   "Accuracy & sources": "ትክክለኛነት እና ምንጮች",
   "Terms of use": "የአጠቃቀም ውሎች",
   "EthioSync Blog": "EthioSync ብሎግ",
@@ -215,13 +214,13 @@
     'ethiopia-income-tax-calculator.html': ['የኢትዮጵያ የገቢ ታክስ አካውንተር | EthioSync','የሥራ ገቢ ታክስ እና የደመወዝ ቅነሳዎችን ይገምቱ።'],
     'ethiopia-overtime-calculator.html': ['የተጨማሪ ሰዓት ክፍያ አካውንተር | EthioSync','በሰዓተኛ ተመን እና በተሠራ ተጨማሪ ሰዓት ክፍያዎን ይቁጠሩ።'],
     'ethiopia-annual-leave-calculator.html': ['የዓመታዊ ሕግ ፍቃድ አካውንተር | EthioSync','በኢትዮጵያ የሥራ መመሪያ መሠረት የዓመታዊ ሕግ ፍቃድዎን ይገምቱ።'],
-    'currency-converter.html': ['የምንዛሬ መለወጫ | EthioSync','በዓለም ላይ በሚገኙ ምንዛሬዎች መካከል በወቅታዊ ተመኖች ይለውጡ።'],
+    'currency-converter.html': ['የምንዛሬ መለወጫ | EthioSync','በሚደገፉ ምንዛሬዎች መካከል ቀን ያላቸውን የማጣቀሻ ተመኖች በመጠቀም ይለውጡ።'],
     'time-in-ethiopia.html': ['በኢትዮጵያ ያለ ሰዓት | EthioSync','የምሥራቅ አፍሪካ ሰዓት እና ባሕላዊውን የኢትዮጵያ ሰዓት ሥርዓት ይመልከቱ።'],
     'ethiopian-baby-names.html': ['የኢትዮጵያ የሕፃናት ስሞች | EthioSync','ትርጉም ያላቸውን የኢትዮጵያ እና የአማርኛ ስሞች ያስሱ።'],
     'resources.html': ['ግብዓቶች | EthioSync','ጠቃሚ የኢትዮጵያ የቀን መቁጠሪያ፣ ቋንቋ እና ባሕል ግብዓቶች።'],
     'blog.html': ['ብሎግ | EthioSync','ስለ ኢትዮጵያ ቀን መቁጠሪያ፣ አማርኛ እና ተግባራዊ መሣሪያዎች መመሪያዎች።'],
     'games.html': ['ጨዋታዎች | EthioSync','ቀላል እና አዝናኝ የድረ-ገጽ ጨዋታዎች።'],
-    'app.html': ['EthioSyncን ለአንድሮይድ ያውርዱ — APK፣ GitHub እና Play Store','ነጻውን የEthioSync አንድሮይድ መተግበሪያ በቀጥታ APK፣ በGoogle Play ወይም በGitHub ያግኙ። በNxhom የተዘጋጀ።'],
+    'app.html': ['የEthioSync አንድሮይድ ልቀት ሁኔታ | EthioSync','የቀጥታ APK ማውረጃ ለልቀት ግምገማ ላይ እስኪጠናቀቅ ድረስ ቆሟል። የድር መሣሪያዎቹ ይገኛሉ።'],
     'about.html': ['ስለ EthioSync | EthioSync','ስለ EthioSync ነጻ የኢትዮጵያ መሣሪያዎች እና የግላዊነት አቀራረብ ይወቁ።'],
     'privacy.html': ['የግላዊነት ፖሊሲ | EthioSync','EthioSync መረጃዎን እንዴት እንደሚጠብቅ ይመልከቱ።'],
     'terms.html': ['የአጠቃቀም ውሎች | EthioSync','የEthioSync ድረ-ገጽ እና መሣሪያዎች የአጠቃቀም ውሎች።']
@@ -276,11 +275,11 @@
     var labels = lang === 'am' ? {
       'Website language':'የድረ-ገጹ ቋንቋ','Select language':'ቋንቋ ይምረጡ','Primary':'ዋና አሰሳ',
       'Toggle dark mode':'ጨለማ ገጽታ ይቀይሩ','Open menu':'ማውጫ ክፈት','Search tools':'መሣሪያዎችን ፈልግ',
-      'EthioSync on Google Play':'EthioSyncን በGoogle Play ያግኙ','EthioSync on GitHub':'EthioSyncን በGitHub ያግኙ','Download EthioSync APK':'የEthioSync APK ያውርዱ','Download EthioSync app':'የEthioSync መተግበሪያ ያውርዱ'
+      'EthioSync on Google Play':'EthioSyncን በGoogle Play ያግኙ','EthioSync on GitHub':'EthioSyncን በGitHub ያግኙ','EthioSync Android app status':'የEthioSync አንድሮይድ መተግበሪያ ሁኔታ','EthioSync app options':'የEthioSync መተግበሪያ አማራጮች'
     } : {
       'Website language':'Website language','Select language':'Select language','Primary':'Primary',
       'Toggle dark mode':'Toggle dark mode','Open menu':'Open menu','Search tools':'Search tools',
-      'EthioSync on Google Play':'EthioSync on Google Play','EthioSync on GitHub':'EthioSync on GitHub','Download EthioSync APK':'Download EthioSync APK','Download EthioSync app':'Download EthioSync app'
+      'EthioSync on Google Play':'EthioSync on Google Play','EthioSync on GitHub':'EthioSync on GitHub','EthioSync Android app status':'EthioSync Android app status','EthioSync app options':'EthioSync app options'
     };
     document.querySelectorAll('[data-tool-search]').forEach(function(input){
       if (!input.dataset.placeholderEn) input.dataset.placeholderEn = input.placeholder;
@@ -331,7 +330,7 @@
       var target = lang === 'am' ? 'en' : 'am';
       button.textContent = target === 'am' ? 'አማ' : 'EN';
       button.dataset.targetLanguage = target;
-      button.setAttribute('aria-label', target === 'am' ? 'Switch to Amharic' : 'ወደ እንግሊዝኛ ይቀይሩ');
+      button.setAttribute('aria-label', target === 'am' ? 'Switch to Amharic (አማ)' : 'ወደ እንግሊዝኛ ይቀይሩ (EN)');
       button.setAttribute('title', target === 'am' ? 'Switch to Amharic' : 'ወደ እንግሊዝኛ ይቀይሩ');
       button.setAttribute('aria-pressed', lang === 'am' ? 'true' : 'false');
     });
@@ -350,6 +349,13 @@
     var url = new URL(location.href);
     if (lang === 'am') url.searchParams.set('lang', 'am'); else url.searchParams.delete('lang');
     history.replaceState(null, '', url.pathname + url.search + url.hash);
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      var canonicalUrl = new URL(canonical.href, location.origin);
+      if (lang === 'am') canonicalUrl.searchParams.set('lang', 'am'); else canonicalUrl.searchParams.delete('lang');
+      canonical.href = canonicalUrl.origin + canonicalUrl.pathname + canonicalUrl.search;
+      setMeta('property', 'og:url', canonical.href);
+    }
   }
   function setLanguage(lang) {
     current = lang === 'am' ? 'am' : 'en';

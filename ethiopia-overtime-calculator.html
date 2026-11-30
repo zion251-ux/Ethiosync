@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Ethiopia Overtime Calculator — Overtime Pay Rates | EthioSync</title>
 <meta name="description" content="Calculate overtime compensation using hourly rate and overtime hours at Ethiopian multipliers.">
 <link rel="canonical" href="https://ethiosync.cyou/ethiopia-overtime-calculator.html">
@@ -67,7 +68,7 @@
       <a href="about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic" title="Switch to Amharic">አማ</button>
+      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic (አማ)" title="Switch to Amharic">አማ</button>
       <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
       <button class="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
     </div>
@@ -88,10 +89,10 @@
   <a href="blog.html">Blog</a>
   <a href="games.html">Games</a>
   <a href="about.html">About EthioSync</a>
-  <nav class="mobile-app-links" aria-label="Download EthioSync app">
+  <nav class="mobile-app-links" aria-label="EthioSync app options">
     <a href="app.html#playstore" aria-label="EthioSync on Google Play" title="Google Play"><i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
     <a href="app.html#github" aria-label="EthioSync on GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-    <a href="app.html#direct-apk" aria-label="Download EthioSync APK" title="Direct APK"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+    <a href="app.html#direct-apk" aria-label="EthioSync Android app status" title="Android app status"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
   </nav>
 </div>
 
@@ -123,7 +124,7 @@
         <div class="field-group"><label for="ot-holiday">Public holiday (hours)</label><input type="number" id="ot-holiday" class="form-control" min="0" value="0"></div>
       </div>
       <button class="btn btn-primary" id="ot-calc"><i class="fa-solid fa-calculator"></i> Calculate overtime</button>
-      <div class="result-box" id="ot-result"></div>
+      <div class="result-box" role="status" aria-live="polite" id="ot-result"></div>
     </div>
     <div class="panel info-accordion">
       <h2>Overtime multipliers</h2>
@@ -164,7 +165,7 @@
         </div>
       </div>
       <div>
-        <h4>Quick Links</h4>
+        <h2>Quick Links</h2>
         <ul>
           <li><a href="index.html#all-tools">All Tools</a></li>
           <li><a href="ethiopian-date-converter.html">Date Converter</a></li>
@@ -178,7 +179,7 @@
         </ul>
       </div>
       <div>
-        <h4>Top Tools</h4>
+        <h2>Top Tools</h2>
         <ul>
           <li><a href="ethiopian-calendar.html">Ethiopian Calendar</a></li>
           <li><a href="ethiopian-holidays.html">Holidays &amp; Fasting</a></li>
@@ -188,11 +189,11 @@
         </ul>
       </div>
       <div>
-        <h4>About</h4>
+        <h2>About</h2>
         <ul class="footer-contact">
-          <li><i class="fa-solid fa-envelope"></i> EthioSync@alchosting.xyz</li>
+          <li><i class="fa-solid fa-envelope"></i> hello@ethiosync.cyou</li>
           <li><i class="fa-solid fa-location-dot"></i> Ethiopia</li>
-          <li><i class="fa-solid fa-shield-halved"></i> 100% client-side processing</li>
+          <li><i class="fa-solid fa-shield-halved"></i> Local-first tools</li>
         </ul>
         <a href="about.html" class="btn btn-soft btn-sm" style="margin-top:6px;">Learn more <i class="fa-solid fa-arrow-right"></i></a>
       </div>
@@ -200,7 +201,7 @@
     <div class="footer-stats">
       <div><strong>13+</strong><span>Free Tools</span></div>
       <div><strong>4</strong><span>Categories</span></div>
-      <div><strong>100%</strong><span>Private</span></div>
+      <div><strong>Local</strong><span>First</span></div>
       <div><strong>0</strong><span>Ads Interrupting</span></div>
     </div>
     <div class="footer-bottom">
@@ -215,20 +216,26 @@
 </footer>
 
 <script src="js/ethiosync-core.js"></script>
+<script src="js/finance.js"></script>
 <script src="js/main.js"></script>
 <script src="js/language.js"></script>
 <script>
-document.getElementById('ot-calc').onclick=function(){
- var ids=['ot-rate','ot-day','ot-night','ot-rest','ot-holiday'],v=ids.map(function(id){return Number(document.getElementById(id).value);}),o=document.getElementById('ot-result');
- if(v.some(function(x){return !Number.isFinite(x)||x<0;})){o.innerHTML='<span class="EthioSync-error">Enter non-negative numbers in every field.</span>';return;}
- var labels=['Daytime overtime','Night overtime','Weekly rest day','Public holiday'],mult=[1.5,1.75,2,2.5];
- var total=0,rows='';
- for(var i=0;i<4;i++){
-  if(v[i+1]>0){var pay=v[0]*v[i+1]*mult[i];total+=pay;rows+='<tr><td>'+labels[i]+'</td><td>'+v[i+1]+'</td><td>'+mult[i]+'×</td><td>ETB '+pay.toFixed(2)+'</td></tr>';}
- }
- var money=function(x){return 'ETB '+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
- o.innerHTML='<strong>Estimated overtime payment: '+money(total)+'</strong>'+(rows?'<div class="table-scroll" style="margin-top:10px;"><table class="data-table"><thead><tr><th>Category</th><th>Hours</th><th>Rate</th><th>Pay</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<br>No overtime hours entered.');
-};
+(function(){
+var output=document.getElementById('ot-result'),hasRendered=false;
+function am(){return document.documentElement.lang==='am';}
+function money(x){return 'ETB '+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function render(){
+ hasRendered=true;
+ var ids=['ot-rate','ot-day','ot-night','ot-rest','ot-holiday'],v=ids.map(function(id){return Number(document.getElementById(id).value);});
+ if(v.some(function(x){return !Number.isFinite(x)||x<0;})){output.innerHTML='<span class="EthioSync-error">'+(am()?'በሁሉም መስኮች ዜሮ ወይም ከዜሮ በላይ ቁጥሮችን ያስገቡ።':'Enter non-negative numbers in every field.')+'</span>';return;}
+ var r=EthioFinance.overtimePay(v[0],v.slice(1)),rows='';
+ var labels=am()?['የቀን ተጨማሪ ሥራ','የሌሊት ተጨማሪ ሥራ','የሳምንት ዕረፍት ቀን','የሕዝብ በዓል']:['Daytime overtime','Night overtime','Weekly rest day','Public holiday'];
+ r.categories.forEach(function(c){rows+='<tr><td>'+labels[c.index]+'</td><td>'+c.hours+'</td><td>'+c.multiplier+'×</td><td>'+money(c.pay)+'</td></tr>';});
+ output.innerHTML='<strong>'+(am()?'የተገመተ የተጨማሪ ሥራ ክፍያ':'Estimated overtime payment')+': '+money(r.total)+'</strong>'+(rows?'<div class="table-scroll" style="margin-top:10px;"><table class="data-table"><thead><tr><th>'+(am()?'ምድብ':'Category')+'</th><th>'+(am()?'ሰዓቶች':'Hours')+'</th><th>'+(am()?'መጠን':'Rate')+'</th><th>'+(am()?'ክፍያ':'Pay')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<br>'+(am()?'የተጨማሪ ሥራ ሰዓቶች አልተገቡም።':'No overtime hours entered.'));
+}
+document.getElementById('ot-calc').onclick=render;
+document.addEventListener('ethiosync:languagechange',function(){if(hasRendered)render();});
+})();
 </script>
 </body>
 </html>

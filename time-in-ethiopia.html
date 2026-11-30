@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Time in Ethiopia — EAT & Traditional Clock | EthioSync</title>
 <meta name="description" content="Check East Africa Time and learn how Ethiopia’s traditional time system works.">
 <link rel="canonical" href="https://ethiosync.cyou/time-in-ethiopia.html">
@@ -67,7 +68,7 @@
       <a href="about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic" title="Switch to Amharic">አማ</button>
+      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic (አማ)" title="Switch to Amharic">አማ</button>
       <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
       <button class="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
     </div>
@@ -89,10 +90,10 @@
   <a href="blog.html">Blog</a>
   <a href="games.html">Games</a>
   <a href="about.html">About EthioSync</a>
-  <nav class="mobile-app-links" aria-label="Download EthioSync app">
+  <nav class="mobile-app-links" aria-label="EthioSync app options">
     <a href="app.html#playstore" aria-label="EthioSync on Google Play" title="Google Play"><i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
     <a href="app.html#github" aria-label="EthioSync on GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-    <a href="app.html#direct-apk" aria-label="Download EthioSync APK" title="Direct APK"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+    <a href="app.html#direct-apk" aria-label="EthioSync Android app status" title="Android app status"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
   </nav>
 </div>
 
@@ -152,7 +153,7 @@
         </div>
       </div>
       <div>
-        <h4>Quick Links</h4>
+        <h2>Quick Links</h2>
         <ul>
           <li><a href="index.html#all-tools">All Tools</a></li>
           <li><a href="ethiopian-date-converter.html">Date Converter</a></li>
@@ -166,7 +167,7 @@
         </ul>
       </div>
       <div>
-        <h4>Top Tools</h4>
+        <h2>Top Tools</h2>
         <ul>
           <li><a href="ethiopian-calendar.html">Ethiopian Calendar</a></li>
           <li><a href="ethiopian-holidays.html">Holidays &amp; Fasting</a></li>
@@ -176,11 +177,11 @@
         </ul>
       </div>
       <div>
-        <h4>About</h4>
+        <h2>About</h2>
         <ul class="footer-contact">
-          <li><i class="fa-solid fa-envelope"></i> EthioSync@alchosting.xyz</li>
+          <li><i class="fa-solid fa-envelope"></i> hello@ethiosync.cyou</li>
           <li><i class="fa-solid fa-location-dot"></i> Ethiopia</li>
-          <li><i class="fa-solid fa-shield-halved"></i> 100% client-side processing</li>
+          <li><i class="fa-solid fa-shield-halved"></i> Local-first tools</li>
         </ul>
         <a href="about.html" class="btn btn-soft btn-sm" style="margin-top:6px;">Learn more <i class="fa-solid fa-arrow-right"></i></a>
       </div>
@@ -188,7 +189,7 @@
     <div class="footer-stats">
       <div><strong>13+</strong><span>Free Tools</span></div>
       <div><strong>4</strong><span>Categories</span></div>
-      <div><strong>100%</strong><span>Private</span></div>
+      <div><strong>Local</strong><span>First</span></div>
       <div><strong>0</strong><span>Ads Interrupting</span></div>
     </div>
     <div class="footer-bottom">
@@ -209,12 +210,13 @@
 (function(){
 function show(){
  var now=new Date();
- var eat=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+ var am=document.documentElement.lang==='am';
+ var eat=new Intl.DateTimeFormat(am?'am-ET':'en-GB',{timeZone:'Africa/Addis_Ababa',weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
  var parts=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Addis_Ababa',hour:'numeric',minute:'numeric',second:'numeric',hour12:false}).formatToParts(now),v={};
  parts.forEach(function(x){if(x.type!=='literal')v[x.type]=Number(x.value);});
  var h=v.hour%24,traditional=(h+6)%12===0?12:(h+6)%12,cycle=h>=6&&h<18?'daytime · ቀን':'night · ሌሊት',pad=function(n){return String(n).padStart(2,'0');};
  var g=etEatToday(),e=etJdnToEth(etGregToJdn(g.year,g.month,g.day));
- document.getElementById('time-live').innerHTML='<strong>'+eat+' EAT</strong><br>Traditional reading: <strong>'+traditional+':'+pad(v.minute)+':'+pad(v.second)+' ('+cycle+')</strong><br>Ethiopian date: '+etFmtEth(e)+'<br><span class="EthioSync-note">UTC+3 · Africa/Addis_Ababa · no daylight saving adjustment</span>';
+ document.getElementById('time-live').innerHTML='<strong>'+eat+' EAT</strong><br>'+(am?'ባህላዊ ንባብ':'Traditional reading')+': <strong>'+traditional+':'+pad(v.minute)+':'+pad(v.second)+' ('+cycle+')</strong><br>'+(am?'የኢትዮጵያ ቀን':'Ethiopian date')+': '+etFmtEth(e)+'<br><span class="EthioSync-note">UTC+3 · Africa/Addis_Ababa · '+(am?'የቀን ብርሃን ቁጠባ ማስተካከያ የለም':'no daylight saving adjustment')+'</span>';
 }
 document.getElementById('time-refresh').onclick=show;
 show();
