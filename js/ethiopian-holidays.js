@@ -1,6 +1,12 @@
 /* EthioSync holiday engine — fixed dates, Bahire Hasab and tabular Hijri planning dates. */
 (function(global){
 'use strict';
+if(typeof global.etEthToJdn==='undefined'&&typeof require==='function'){
+ var core=require('./ethiosync-core.js');
+ global.etEthToJdn=core.etEthToJdn;
+ global.etJdnToGreg=core.etJdnToGreg;
+ global.etGregToJdn=core.etGregToJdn;
+}
 var DAY_MS=86400000;
 var ISLAMIC_OVERRIDES={
  'eid-fitr:2026':{year:2026,month:3,day:20,certainty:'confirmed'},
@@ -15,26 +21,26 @@ function islamicToJdn(y,m,d){return d+Math.ceil(29.5*(m-1))+(y-1)*354+Math.floor
 function getNineveh(year){
  var ameteAlem=5500+year,medeb=ameteAlem%19,wenber=medeb===0?18:medeb-1;
  var abektie=(wenber*11)%30,metqi=(wenber*19)%30||30;
- var bealeMetqi=etEthToJdn(year,metqi>14?1:2,metqi);
- var weekday=etJdnToGreg(bealeMetqi),jsDay=new Date(Date.UTC(weekday.year,weekday.month-1,weekday.day)).getUTCDay();
+ var bealeMetqi=global.etEthToJdn(year,metqi>14?1:2,metqi);
+ var weekday=global.etJdnToGreg(bealeMetqi),jsDay=new Date(Date.UTC(weekday.year,weekday.month-1,weekday.day)).getUTCDay();
  var tewsak={0:7,1:6,2:5,3:4,4:3,5:2,6:8}[jsDay];
- var metqiWithTewsak=metqi+tewsak,mebajaHamer=metqiWithTewsak%30||30;
- /* Nineveh advances one Ethiopian month when Metqi + Tewsak crosses day 30. */
- var ninevehMonth=(metqi>14?5:6)+(metqiWithTewsak>30?1:0);
- return {jdn:etEthToJdn(year,ninevehMonth,mebajaHamer),ameteAlem:ameteAlem,medeb:medeb,wenber:wenber,abektie:abektie,metqi:metqi,mebajaHamer:mebajaHamer};
+ var sum=metqi+tewsak;
+ var mebajaHamer=sum%30||30;
+ var startMonth=(metqi>14?5:6)+(sum>30?1:0);
+ return {jdn:global.etEthToJdn(year,startMonth,mebajaHamer),ameteAlem:ameteAlem,medeb:medeb,wenber:wenber,abektie:abektie,metqi:metqi,mebajaHamer:mebajaHamer,month:startMonth};
 }
 function event(id,en,am,type,start,end,closed,certainty,enNote,amNote){
  return {id:id,en:en,am:am,type:type,start:start,end:end==null?start:end,closed:!!closed,certainty:certainty||'fixed',enNote:enNote||'',amNote:amNote||''};
 }
 function addEth(list,year,id,en,am,type,month,day,endMonth,endDay,closed,certainty,enNote,amNote){
- list.push(event(id,en,am,type,etEthToJdn(year,month,day),etEthToJdn(year,endMonth||month,endDay==null?day:endDay),closed,certainty,enNote,amNote));
+ list.push(event(id,en,am,type,global.etEthToJdn(year,month,day),global.etEthToJdn(year,endMonth||month,endDay==null?day:endDay),closed,certainty,enNote,amNote));
 }
 function addGreg(list,year,id,en,am,type,month,day,closed,certainty,enNote,amNote){
- var j=etGregToJdn(year,month,day);list.push(event(id,en,am,type,j,j,closed,certainty,enNote,amNote));
+ var j=global.etGregToJdn(year,month,day);list.push(event(id,en,am,type,j,j,closed,certainty,enNote,amNote));
 }
 function addIslamic(list,id,en,am,type,hijriYear,month,day,closed,enNote,amNote){
- var start=islamicToJdn(hijriYear,month,day),g=etJdnToGreg(start),override=ISLAMIC_OVERRIDES[id+':'+g.year],certainty='estimated';
- if(override){start=etGregToJdn(override.year,override.month,override.day);certainty=override.certainty;}
+ var start=islamicToJdn(hijriYear,month,day),g=global.etJdnToGreg(start),override=ISLAMIC_OVERRIDES[id+':'+g.year],certainty='estimated';
+ if(override){start=global.etGregToJdn(override.year,override.month,override.day);certainty=override.certainty;}
  list.push(event(id,en,am,type,start,start,closed,certainty,enNote,amNote));
 }
 function getEvents(year){
@@ -60,11 +66,11 @@ function getEvents(year){
  list.push(event('rikbe-kahnat','Rikbe Kahnat','ርክበ ካህናት','orthodox',n+93,n+93,false,'calculated','Movable Orthodox observance.','ሚንቀሳቀስ የኦርቶዶክስ በዓል።'));
  list.push(event('ascension','Ascension','የጌታ ዕርገት','orthodox',n+108,n+108,false,'calculated','Forty days after Fasika.','ከፋሲካ አርባ ቀናት በኋላ።'));
  list.push(event('pentecost','Pentecost · Paraclete','ጰራቅሊጦስ','orthodox',n+118,n+118,false,'calculated','Fifty days after Fasika.','ከፋሲካ ሃምሳ ቀናት በኋላ።'));
- var apostlesEnd=etEthToJdn(year,11,5);
+ var apostlesEnd=global.etEthToJdn(year,11,5);
  list.push(event('apostles-fast','Apostles’ Fast · Tsome Hawariat','ጾመ ሐዋርያት','fasting',n+119,apostlesEnd,false,'calculated','Begins after Pentecost and ends on Hamle 5; length varies by year.','ከጰራቅሊጦስ በኋላ ይጀምራል እና ሐምሌ 5 ያበቃል፤ ቆይታው በዓመት ይለያያል።'));
- var approximateGregorianStart=etJdnToGreg(etEthToJdn(year,1,1)).year;
+ var approximateGregorianStart=global.etJdnToGreg(global.etEthToJdn(year,1,1)).year;
  for(var hy=approximateGregorianStart-580;hy<=approximateGregorianStart-577;hy++){
-  var ramadanStart=islamicToJdn(hy,9,1),eidStart=islamicToJdn(hy,10,1),ramadanG=etJdnToGreg(ramadanStart);
+  var ramadanStart=islamicToJdn(hy,9,1),eidStart=islamicToJdn(hy,10,1);
   list.push(event('ramadan-'+hy,'Ramadan · estimated fasting month','ረመዳን · ግምታዊ የጾም ወር','islamic',ramadanStart,eidStart-1,false,'estimated','Tabular Hijri estimate; official start depends on moon sighting.','የሂጅራ ስሌት ግምት፤ ኦፊሴላዊ መጀመሪያው በጨረቃ ምልከታ ይረጋገጣል።'));
   addIslamic(list,'eid-fitr','Eid al-Fitr','ኢድ አልፈጥር','public',hy,10,1,true,'End of Ramadan; confirm by official moon-sighting announcement.','የረመዳን መጨረሻ፤ በኦፊሴላዊ የጨረቃ ምልከታ ያረጋግጡ።');
   addIslamic(list,'arafah','Day of Arafah','የዓረፋ ቀን','islamic',hy,12,9,false,'Day before Eid al-Adha; subject to moon sighting.','ከኢድ አልአድሃ አንድ ቀን በፊት፤ በጨረቃ ምልከታ ይረጋገጣል።');
@@ -72,7 +78,7 @@ function getEvents(year){
   addIslamic(list,'mawlid','Mawlid · Prophet’s Birthday','መውሊድ','public',hy,3,12,true,'Prophet Muhammad’s birthday; confirm by official moon-sighting announcement.','የነቢዩ ሙሐመድ ልደት፤ በኦፊሴላዊ የጨረቃ ምልከታ ያረጋግጡ።');
   addIslamic(list,'ashura','Ashura','ዓሹራ','islamic',hy,1,10,false,'Islamic observance; subject to moon sighting.','የእስላም በዓል፤ በጨረቃ ምልከታ ይረጋገጣል።');
  }
- var yearStart=etEthToJdn(year,1,1),yearEnd=etEthToJdn(year+1,1,1)-1;
+ var yearStart=global.etEthToJdn(year,1,1),yearEnd=global.etEthToJdn(year+1,1,1)-1;
  var seen={};
  return list.filter(function(e){
   var key=e.id+'-'+e.start;if(seen[key])return false;seen[key]=true;
@@ -91,16 +97,18 @@ function eatNowParts(){
  parts.forEach(function(p){if(p.type!=='literal')v[p.type]=Number(p.value);});return v;
 }
 function countdown(targetJdn){
- var now=eatNowParts(),nowJ=etGregToJdn(now.year,now.month,now.day),days=targetJdn-nowJ;
+ var now=eatNowParts(),nowJ=global.etGregToJdn(now.year,now.month,now.day),days=targetJdn-nowJ;
  var nowSeconds=now.hour*3600+now.minute*60+now.second,total=Math.max(0,days*86400-nowSeconds);
  return {days:Math.floor(total/86400),hours:Math.floor(total%86400/3600),minutes:Math.floor(total%3600/60),seconds:total%60,past:days<0};
 }
 function escapeIcs(s){return s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');}
-function icsDate(jdn){var g=etJdnToGreg(jdn);return String(g.year)+String(g.month).padStart(2,'0')+String(g.day).padStart(2,'0');}
+function icsDate(jdn){var g=global.etJdnToGreg(jdn);return String(g.year)+String(g.month).padStart(2,'0')+String(g.day).padStart(2,'0');}
 function toIcs(events){
  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//EthioSync//Ethiopian Holidays//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
  events.forEach(function(e){lines.push('BEGIN:VEVENT','UID:'+e.id+'-'+icsDate(e.start)+'@ethiosync.cyou','DTSTART;VALUE=DATE:'+icsDate(e.start),'DTEND;VALUE=DATE:'+icsDate(e.end+1),'SUMMARY:'+escapeIcs(e.en+(e.certainty==='estimated'||e.certainty==='tentative'?' (Tentative)':'')),'DESCRIPTION:'+escapeIcs(e.enNote),'TRANSP:TRANSPARENT','END:VEVENT');});
  lines.push('END:VCALENDAR');return lines.join('\r\n');
 }
-global.EthioHolidays={getEvents:getEvents,eventsOn:eventsOn,nextEvent:nextEvent,getNineveh:getNineveh,countdown:countdown,toIcs:toIcs,icsDate:icsDate};
-})(window);
+var api={getEvents:getEvents,eventsOn:eventsOn,nextEvent:nextEvent,getNineveh:getNineveh,countdown:countdown,toIcs:toIcs,icsDate:icsDate};
+global.EthioHolidays=api;
+if(typeof module!=='undefined'&&module.exports){module.exports=api;}
+})(typeof window!=='undefined'?window:globalThis);

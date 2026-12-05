@@ -22,3 +22,7 @@ function etFmtEth(e){
  if(document.documentElement.lang==='am') return e.day+' '+ET_MONTHS[e.month-1][1]+' '+e.year+' ዓ.ኢ.';
  return ET_MONTHS[e.month-1][0]+' '+e.day+', '+e.year+' EC · '+e.day+' '+ET_MONTHS[e.month-1][1]+' '+e.year;
 }
+if(typeof module!=='undefined'&&module.exports){
+ module.exports={ET_MONTHS:ET_MONTHS,etGregToJdn:etGregToJdn,etJdnToGreg:etJdnToGreg,etEthToJdn:etEthToJdn,etJdnToEth:etJdnToEth,etIsEthLeap:etIsEthLeap,etEthMonthDays:etEthMonthDays,etValidEth:etValidEth,etEatToday:etEatToday,etFmtGreg:etFmtGreg,etFmtEth:etFmtEth};
+}
+

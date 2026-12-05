@@ -1,7 +1,7 @@
 /* ---------- EthioSync tool additions (Ethiopian calendar widgets) ---------- */
 .kb-grid{ display:flex; flex-wrap:wrap; gap:8px; }
 .kb-grid button{
-  min-width:44px; padding:10px 12px; border-radius:var(--radius-sm);
+  min-width:44px; min-height:44px; padding:10px 12px; border-radius:var(--radius-sm);
   border:1px solid var(--border); background:var(--card-bg); color:var(--text);
   font-size:1.15rem; cursor:pointer; transition:.15s ease;
 }
@@ -15,7 +15,7 @@ html[data-theme="dark"] .kb-grid button:hover{ color:#c7c3ff; }
 .et-cal td{ text-align:center; padding:6px 4px; border-bottom:1px solid var(--border); vertical-align:top; }
 .et-cal td.other{ border:none; }
 .et-cal .day-btn{
-  width:40px; height:40px; border-radius:10px; border:1px solid transparent; background:transparent;
+  min-width:44px; min-height:44px; width:44px; height:44px; border-radius:10px; border:1px solid transparent; background:transparent;
   color:var(--text); font-weight:600; cursor:pointer; transition:.15s ease;
 }
 .et-cal .day-btn:hover{ background:rgba(91,91,246,.1); border-color:var(--brand); }
@@ -33,14 +33,14 @@ html[data-theme="dark"] .result-box{ background:var(--ink-800); }
 
 @media (max-width:520px){
   .et-cal th{font-size:.62rem;letter-spacing:0;padding:8px 0;}
-  .et-cal td{padding:5px 0;}
-  .et-cal .day-btn{width:100%;max-width:40px;height:38px;padding:0;border-radius:8px;font-size:.9rem;}
+  .et-cal td{padding:4px 1px;}
+  .et-cal .day-btn{width:100%;min-width:36px;max-width:44px;min-height:44px;height:auto;padding:8px 0;border-radius:8px;font-size:.9rem;}
   .et-cal .greg-sub{font-size:.6rem;letter-spacing:-.02em;}
   #ec-output{max-width:100%;overflow:hidden;}
 }
 @media (max-width:350px){
   .et-cal th{font-size:.56rem;}
-  .et-cal .day-btn{height:34px;font-size:.82rem;}
+  .et-cal .day-btn{min-height:40px;font-size:.82rem;}
   .et-cal .greg-sub{font-size:.55rem;}
 }
 

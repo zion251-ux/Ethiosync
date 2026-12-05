@@ -23,7 +23,7 @@ function render(){
  var t=L();filtered=filteredEvents();$('hol-summary').textContent=t.showing+filtered.length+t.results+(am()?' ለ'+currentYear+' ዓ.ም.':' for Ethiopian year '+currentYear);
  $('hol-output').innerHTML=filtered.map(function(e){var s=status(e);return '<tr class="holiday-row-'+e.type+(e.closed?' is-closed':'')+'"><td data-label="'+(am()?'በዓል':'Observance')+'"><div class="holiday-name"><i class="dot dot-'+(e.type==='public'?'public':e.type==='fasting'?'fasting':'observance')+'"></i><div><strong>'+name(e)+'</strong><p>'+(am()?e.amNote:e.enNote)+'</p>'+certainty(e)+'</div></div></td><td data-label="'+(am()?'ምድብ':'Category')+'"><span class="type-label type-'+e.type+'">'+t[e.type]+'</span></td><td data-label="'+(am()?'የኢትዮጵያ ቀን':'Ethiopian date')+'">'+rangeText(e,'eth')+'</td><td data-label="'+(am()?'የግሪጎሪያን ቀን':'Gregorian date')+'">'+rangeText(e,'greg')+'</td><td data-label="'+(am()?'ሁኔታ':'Status')+'"><span class="date-status '+s.cls+'">'+s.text+'</span></td></tr>';}).join('');
  $('hol-empty').hidden=filtered.length>0;$('hol-empty').textContent=t.no;
- document.querySelector('.holiday-table').hidden=filtered.length===0;
+ document.querySelector('.holiday-table-wrap').hidden=filtered.length===0;
 }
 function renderNext(){
  var t=L(),j=etGregToJdn(etEatToday().year,etEatToday().month,etEatToday().day),data=EthioHolidays.nextEvent(j,today.year),next=data.upcoming;

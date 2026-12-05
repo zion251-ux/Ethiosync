@@ -1,0 +1,25 @@
+{
+  "name": "EthioSync — Ethiopian Calendar & Utility Toolbox",
+  "short_name": "EthioSync",
+  "description": "Ethiopian calendar tools, Amharic utilities, employment calculators, and cultural reference guides.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "images/ethiosync-android.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

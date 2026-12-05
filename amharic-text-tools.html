@@ -3,16 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Amharic Text Tools — Clean, Sort & Count Text | EthioSync</title>
 <meta name="description" content="Text sorting, cleaning, phonetic and language-reference utilities for Amharic and any Unicode text.">
 <link rel="canonical" href="https://ethiosync.cyou/amharic-text-tools.html">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/app-download.css">
 <link rel="stylesheet" href="css/tool.css">
@@ -50,58 +48,58 @@
 
 <header class="site-header">
   <div class="container">
-    <a href="index.html" class="brand"><span class="brand-mark"><i class="fa-solid fa-hourglass-half"></i></span>EthioSync</a>
+    <a href="index.html" class="brand"><span class="brand-mark"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-hourglass-half"></use></svg></i></span>EthioSync</a>
     <nav class="main-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <div class="nav-item">
-        <a href="index.html#all-tools" class="nav-drop-btn">All Tools <i class="fa-solid fa-chevron-down"></i></a>
+        <a href="index.html#all-tools" class="nav-drop-btn">All Tools <i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-chevron-down"></use></svg></i></a>
         <div class="nav-dropdown">
-          <a href="index.html#cat-calendar"><i class="fa-solid fa-calendar-days"></i> Calendar Tools</a>
-          <a href="index.html#cat-language"><i class="fa-solid fa-language"></i> Amharic &amp; Language</a>
-          <a href="index.html#cat-finance"><i class="fa-solid fa-calculator"></i> Finance &amp; Work</a>
-          <a href="index.html#cat-reference"><i class="fa-solid fa-book-open"></i> Reference</a>
+          <a href="index.html#cat-calendar"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-calendar-days"></use></svg></i> Calendar Tools</a>
+          <a href="index.html#cat-language"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-language"></use></svg></i> Amharic &amp; Language</a>
+          <a href="index.html#cat-finance"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-calculator"></use></svg></i> Finance &amp; Work</a>
+          <a href="index.html#cat-reference"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-book-open"></use></svg></i> Reference</a>
         </div>
       </div>
-            <a href="resources.html">Resources</a>
+      <a href="resources.html">Resources</a>
       <a href="blog.html">Blog</a>
       <a href="games.html">Games</a>
       <a href="about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button type="button" class="language-select language-toggle notranslate" aria-label="Switch to Amharic (አማ)" title="Switch to Amharic">አማ</button>
-      <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
-      <button class="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <button type="button" class="language-select language-toggle notranslate" aria-label="አማ — Switch to Amharic" title="አማ — Switch to Amharic">አማ</button>
+      <button class="theme-toggle" aria-label="Toggle dark mode"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-moon"></use></svg></i></button>
+      <button class="nav-toggle" aria-label="Open menu"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-bars"></use></svg></i></button>
     </div>
   </div>
 </header>
-<div class="mobile-nav">
+<div class="mobile-nav" aria-label="Mobile navigation">
   <a href="index.html">Home</a>
   <div class="m-nav-item">
-    <a href="index.html#all-tools" class="nav-drop-btn">All Tools <i class="fa-solid fa-chevron-down"></i></a>
+    <a href="index.html#all-tools" class="nav-drop-btn">All Tools <i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-chevron-down"></use></svg></i></a>
     <div class="m-sub">
-      <a href="index.html#cat-calendar"><i class="fa-solid fa-calendar-days"></i> Calendar Tools</a>
-      <a href="index.html#cat-language"><i class="fa-solid fa-language"></i> Amharic &amp; Language</a>
-      <a href="index.html#cat-finance"><i class="fa-solid fa-calculator"></i> Finance &amp; Work</a>
-      <a href="index.html#cat-reference"><i class="fa-solid fa-book-open"></i> Reference</a>
+      <a href="index.html#cat-calendar"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-calendar-days"></use></svg></i> Calendar Tools</a>
+      <a href="index.html#cat-language"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-language"></use></svg></i> Amharic &amp; Language</a>
+      <a href="index.html#cat-finance"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-calculator"></use></svg></i> Finance &amp; Work</a>
+      <a href="index.html#cat-reference"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-book-open"></use></svg></i> Reference</a>
     </div>
   </div>
   <a href="resources.html">Resources</a>
   <a href="blog.html">Blog</a>
   <a href="games.html">Games</a>
   <a href="about.html">About EthioSync</a>
-  <nav class="mobile-app-links" aria-label="EthioSync app options">
-    <a href="app.html#playstore" aria-label="EthioSync on Google Play" title="Google Play"><i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
-    <a href="app.html#github" aria-label="EthioSync on GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-    <a href="app.html#direct-apk" aria-label="EthioSync Android app status" title="Android app status"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+  <nav class="mobile-app-links" aria-label="Download EthioSync app">
+    <a href="app.html#playstore" aria-label="EthioSync on Google Play" title="Google Play"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-google-play"></use></svg></i></a>
+    <a href="app.html#github" aria-label="EthioSync on GitHub" title="GitHub"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-github"></use></svg></i></a>
+    <a href="app.html#direct-apk" aria-label="EthioSync Android release status" title="Android Release"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-download"></use></svg></i></a>
   </nav>
 </div>
 
 <div class="tool-header">
   <div class="container">
-    <p class="breadcrumb"><a href="index.html">Home</a> <i class="fa-solid fa-chevron-right" style="font-size:.6rem;"></i> <a href="index.html#cat-language">Amharic &amp; Language</a> <i class="fa-solid fa-chevron-right" style="font-size:.6rem;"></i> Amharic Text Tools</p>
+    <p class="breadcrumb"><a href="index.html">Home</a> <i class="es-ico" aria-hidden="true" style="font-size:.6rem;"><svg class="es-svg"><use href="images/icons.svg#fa-chevron-right"></use></svg></i> <a href="index.html#cat-language">Amharic &amp; Language</a> <i class="es-ico" aria-hidden="true" style="font-size:.6rem;"><svg class="es-svg"><use href="images/icons.svg#fa-chevron-right"></use></svg></i> Amharic Text Tools</p>
     <div class="tool-header-top">
       <div class="tool-title-block">
-        <span class="tool-title-icon"><i class="fa-solid fa-font"></i></span>
+        <span class="tool-title-icon"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-font"></use></svg></i></span>
         <div>
           <h1>Amharic Text Tools</h1>
           <p>Clean, sort, de-duplicate and count Amharic or any Unicode text.</p>
@@ -116,17 +114,17 @@
     <div class="panel">
       <div class="field-group">
         <label for="txt-input">Text</label>
-        <textarea id="txt-input" class="form-control" rows="8" placeholder="Paste or type Amharic (or any) text here…" style="font-size:1.05rem;line-height:1.9;"></textarea>
+        <textarea id="txt-input" class="form-control" rows="8" placeholder="Paste or type Amharic (or any) text here…" data-en-placeholder="Paste or type Amharic (or any) text here…" data-am-placeholder="የአማርኛ ወይም ሌላ ጽሑፍ እዚህ ይለጥፉ ወይም ይጻፉ…" style="font-size:1.05rem;line-height:1.9;"></textarea>
       </div>
       <div class="toolbar" style="margin-top:14px;flex-wrap:wrap;">
-        <button class="btn btn-ghost btn-sm" id="txt-clean"><i class="fa-solid fa-broom"></i> Clean spacing</button>
-        <button class="btn btn-ghost btn-sm" id="txt-trim"><i class="fa-solid fa-scissors"></i> Trim lines</button>
-        <button class="btn btn-ghost btn-sm" id="txt-unique"><i class="fa-solid fa-clone"></i> Unique lines</button>
-        <button class="btn btn-ghost btn-sm" id="txt-sort"><i class="fa-solid fa-arrow-down-a-z"></i> Sort A–Z</button>
-        <button class="btn btn-ghost btn-sm" id="txt-reverse"><i class="fa-solid fa-arrow-up-wide-short"></i> Reverse order</button>
-        <button class="btn btn-soft btn-sm" id="txt-copy"><i class="fa-solid fa-copy"></i> Copy</button>
+        <button class="btn btn-ghost btn-sm" id="txt-clean"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-broom"></use></svg></i> Clean spacing</button>
+        <button class="btn btn-ghost btn-sm" id="txt-trim"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-scissors"></use></svg></i> Trim lines</button>
+        <button class="btn btn-ghost btn-sm" id="txt-unique"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-clone"></use></svg></i> Unique lines</button>
+        <button class="btn btn-ghost btn-sm" id="txt-sort"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-arrow-down-a-z"></use></svg></i> Sort A–Z</button>
+        <button class="btn btn-ghost btn-sm" id="txt-reverse"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-arrow-up-wide-short"></use></svg></i> Reverse order</button>
+        <button class="btn btn-soft btn-sm" id="txt-copy"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-copy"></use></svg></i> Copy</button>
       </div>
-      <p class="EthioSync-note" id="txt-stats" style="margin-top:12px;"></p>
+      <p class="EthioSync-note" id="txt-stats" role="status" aria-live="polite" style="margin-top:12px;"></p>
     </div>
   </div>
 
@@ -134,7 +132,7 @@
     <div class="panel">
       <h3>Related tools</h3>
       <ul class="related-list">
-<li><a href="amharic-keyboard.html"><i class="fa-solid fa-keyboard"></i> Amharic Keyboard</a></li><li><a href="amharic-numbers.html"><i class="fa-solid fa-list-ol"></i> Amharic Numbers Converter</a></li><li><a href="resources.html"><i class="fa-solid fa-book-open"></i> Language Resources</a></li>
+<li><a href="amharic-keyboard.html"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-keyboard"></use></svg></i> Amharic Keyboard</a></li><li><a href="amharic-numbers.html"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-list-ol"></use></svg></i> Amharic Numbers Converter</a></li><li><a href="resources.html"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-book-open"></use></svg></i> Language Resources</a></li>
       </ul>
     </div>
   </aside>
@@ -145,7 +143,7 @@
     <div class="footer-grid">
       <div>
         <div class="brand" style="color:#fff;margin-bottom:14px;">
-          <span class="brand-mark"><i class="fa-solid fa-hourglass-half"></i></span>
+          <span class="brand-mark"><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-hourglass-half"></use></svg></i></span>
           EthioSync
         </div>
         <p>Practical Ethiopian calendar tools, Amharic resources, calculators and clear cultural guides for everyday use.</p>
@@ -154,7 +152,7 @@
         </div>
       </div>
       <div>
-        <h2>Quick Links</h2>
+        <h2 class="footer-heading">Quick Links</h2>
         <ul>
           <li><a href="index.html#all-tools">All Tools</a></li>
           <li><a href="ethiopian-date-converter.html">Date Converter</a></li>
@@ -168,7 +166,7 @@
         </ul>
       </div>
       <div>
-        <h2>Top Tools</h2>
+        <h2 class="footer-heading">Top Tools</h2>
         <ul>
           <li><a href="ethiopian-calendar.html">Ethiopian Calendar</a></li>
           <li><a href="ethiopian-holidays.html">Holidays &amp; Fasting</a></li>
@@ -178,23 +176,23 @@
         </ul>
       </div>
       <div>
-        <h2>About</h2>
+        <h2 class="footer-heading">About</h2>
         <ul class="footer-contact">
-          <li><i class="fa-solid fa-envelope"></i> hello@ethiosync.cyou</li>
-          <li><i class="fa-solid fa-location-dot"></i> Ethiopia</li>
-          <li><i class="fa-solid fa-shield-halved"></i> Local-first tools</li>
+          <li><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-envelope"></use></svg></i> hello@ethiosync.cyou</li>
+          <li><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-location-dot"></use></svg></i> Ethiopia</li>
+          <li><i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-shield-halved"></use></svg></i> Local input processing</li>
         </ul>
-        <a href="about.html" class="btn btn-soft btn-sm" style="margin-top:6px;">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="about.html" class="btn btn-soft btn-sm" style="margin-top:6px;">About EthioSync <i class="es-ico" aria-hidden="true"><svg class="es-svg"><use href="images/icons.svg#fa-arrow-right"></use></svg></i></a>
       </div>
     </div>
     <div class="footer-stats">
       <div><strong>13+</strong><span>Free Tools</span></div>
       <div><strong>4</strong><span>Categories</span></div>
-      <div><strong>Local</strong><span>First</span></div>
-      <div><strong>0</strong><span>Ads Interrupting</span></div>
+      <div><strong>100%</strong><span>Client-Side Inputs</span></div>
+      <div><strong>Open</strong><span>Free &amp; Open Access</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="footer-year"></span> EthioSync. All rights reserved.</span>
+      <span>&copy; <span id="footer-year"></span> EthioSync. All rights reserved.</span>
       <div>
         <a href="about.html">About</a>
         <a href="privacy.html">Privacy</a>
@@ -210,11 +208,13 @@
 <script>
 (function(){
 var t=document.getElementById('txt-input'),s=document.getElementById('txt-stats');
+function isAm(){return document.documentElement.lang==='am';}
 function lines(){return t.value.replace(/\r/g,'').split('\n');}
 function stats(){
- var v=t.value.trim(),words=v?v.split(/\s+/u).filter(function(x){return /[\p{L}\p{N}]/u.test(x);}).length:0,chars=Array.from(t.value).length,ls=t.value?lines().length:0;
- var am=document.documentElement.lang==='am';
- s.innerHTML='<strong>'+words.toLocaleString()+(am?' ቃላት':' words')+'</strong> · '+chars.toLocaleString()+(am?' የዩኒኮድ ቁምፊዎች':' Unicode characters')+' · '+ls.toLocaleString()+(am?' መስመሮች':' lines');
+ var am=isAm(),v=t.value.trim(),words=v?v.split(/\s+/u).filter(function(x){return /[\p{L}\p{N}]/u.test(x);}).length:0,chars=Array.from(t.value).length,ls=t.value?lines().length:0;
+ s.innerHTML=am
+  ? '<strong>'+words.toLocaleString()+' ቃላት</strong> · '+chars.toLocaleString()+' ዩኒኮድ ፊደላት · '+ls.toLocaleString()+' መስመሮች'
+  : '<strong>'+words.toLocaleString()+' words</strong> · '+chars.toLocaleString()+' Unicode characters · '+ls.toLocaleString()+' lines';
 }
 t.addEventListener('input',stats);
 document.getElementById('txt-clean').onclick=function(){t.value=t.value.replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();stats();};
@@ -222,7 +222,11 @@ document.getElementById('txt-trim').onclick=function(){t.value=lines().map(funct
 document.getElementById('txt-unique').onclick=function(){t.value=[...new Set(lines())].join('\n');stats();};
 document.getElementById('txt-sort').onclick=function(){t.value=lines().sort(function(a,b){return a.localeCompare(b,'am');}).join('\n');stats();};
 document.getElementById('txt-reverse').onclick=function(){t.value=lines().reverse().join('\n');stats();};
-document.getElementById('txt-copy').onclick=function(){var am=document.documentElement.lang==='am',copied=am?'ጽሑፉ ተቀድቷል።':'Text copied.',selected=am?'ጽሑፉ ተመርጧል። የመሣሪያዎን የቅጂ ትእዛዝ ይጠቀሙ።':'Text selected. Use your device’s copy command.';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){s.textContent=copied;}).catch(function(){t.select();s.textContent=selected;});}else{t.select();s.textContent=selected;}};
+document.getElementById('txt-copy').onclick=function(){
+ var am=isAm();
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){s.textContent=am?'ጽሑፉ ተቀድቷል።':'Text copied.';}).catch(function(){t.select();s.textContent=am?'ጽሑፉ ተመርጧል። የመሣሪያዎን የቅጂ ትእዛዝ ይጠቀሙ።':'Text selected. Use your device’s copy command.';});}
+ else{t.select();s.textContent=am?'ጽሑፉ ተመርጧል። የመሣሪያዎን የቅጂ ትእዛዝ ይጠቀሙ።':'Text selected. Use your device’s copy command.';}
+};
 document.addEventListener('ethiosync:languagechange',stats);
 stats();
 })();

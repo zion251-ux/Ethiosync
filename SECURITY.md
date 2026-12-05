@@ -1,24 +1,16 @@
 # Security Policy
 
-## Reporting a vulnerability
+## Scope
 
-Email **hello@ethiosync.cyou** with the affected URL or file, reproduction steps, potential impact, and suggested remediation if known. Do not include real user data, credentials, private signing material, or an unpatched exploit in a public issue.
+EthioSync (`https://ethiosync.cyou`) is a static client-side web application and PWA. It stores no server-side user accounts, passwords, or database records.
 
-The maintainer should acknowledge and prioritize reports based on demonstrated impact. This document does not promise a fixed response or remediation deadline.
+## Reporting a Vulnerability
 
-## Scope and threat model
+If you discover a security issue — such as cross-site scripting (XSS), service-worker cache poisoning, dependency supply-chain risks, or spoofed release artifacts — please report it responsibly before public disclosure:
 
-EthioSync is primarily a static site. Relevant risks include compromised third-party resources, unsafe dynamic HTML, malicious downloadable artifacts, exposed credentials, domain/DNS takeover, insecure deployment headers, and misleading privacy behavior.
+- **Email**: `hello@ethiosync.cyou`
+- Include steps to reproduce, the affected page or script, and potential impact.
 
-Most calculator inputs remain in the browser, but third-party delivery, fonts/icons, advertising, and Frankfurter requests still occur. Report concrete behavior rather than assuming that a static site has no network or supply-chain exposure.
+## Release Verification
 
-## Release and signing material
-
-- Production Android signing keys and passwords must remain under owner control and outside Git.
-- Never attach a private key or password to an issue or pull request.
-- Direct APK distribution remains suspended until source provenance, production signing, installation testing, and checksum generation are complete.
-- Revoke exposed credentials through the relevant provider; deleting a committed secret alone does not revoke it.
-
-## Supported code
-
-Security fixes should target the current production/default branch. Feature branches and historical APK artifacts are not supported release channels. See `docs/RELEASE.md` for the release checklist.
+Official Android binaries are published only through verified Google Play / signed GitHub Release channels listed on `app.html`. Never install unsigned or mismatched APK artifacts.
