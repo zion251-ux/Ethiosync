@@ -596,3 +596,84 @@ html[lang="am"] h1,html[lang="am"] h2,html[lang="am"] h3,html[lang="am"] h4{line
   .site-header .brand-mark{width:32px;height:32px}
   .header-actions{gap:4px}
 }
+
+
+/* =========================================================
+   LAYOUT FIXES: Overflow, Filter Bar, and Blog Layout
+   ========================================================= */
+
+/* 1. Prevent the whole page from stretching sideways */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* 2. Make the filter bar scrollable instead of breaking the page */
+.blog-filter-bar {
+  max-width: 100%;
+  overflow-x: auto; /* Allows horizontal scrolling on small screens */
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px; /* Space for the scrollbar */
+}
+
+/* Hide the scrollbar for a cleaner look */
+.blog-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+.blog-filter-bar {
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Ensure the buttons stay in a single row and don't shrink */
+.segmented-control {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  width: max-content; 
+}
+
+/* 3. Fix the main blog layout */
+.blog-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 24px;
+}
+
+/* Crucial: min-width: 0 prevents flex children from overflowing */
+.blog-stack {
+  width: 100%;
+  min-width: 0; 
+}
+
+.blog-aside {
+  width: 100%;
+}
+
+/* 4. Desktop layout (side-by-side) */
+@media (min-width: 992px) {
+  .blog-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  
+  .blog-stack {
+    flex: 1;
+  }
+  
+  .blog-aside {
+    width: 320px;
+    flex-shrink: 0;
+  }
+}
+
+/* 5. Clean up the header spacing */
+.site-header > .container {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
