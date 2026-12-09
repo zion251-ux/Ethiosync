@@ -10,7 +10,7 @@
   function getAssetBase(){
     var meta = document.querySelector('meta[name="ethiosync-base"]');
     if(meta && meta.content) return meta.content;
-    return /\/games\/[^/]*$/.test(location.pathname) ? '../' : '';
+    return /\/(?:games|blog)\/[^/]*$/.test(location.pathname) ? '../' : '';
   }
   window.NT.assetBase = getAssetBase;
 

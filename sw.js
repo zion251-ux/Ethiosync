@@ -1,8 +1,9 @@
 /* EthioSync Service Worker — caches local shell and tools for offline use; excludes ads and external APIs. */
-var CACHE_VERSION = 'ethiosync-v2026-12-09';
+var CACHE_VERSION = 'ethiosync-v2026-12-09-r3';
 var CORE_ASSETS = [
   './',
   './index.html',
+  './404.html',
   './ethiopian-calendar.html',
   './ethiopian-date-converter.html',
   './ethiopian-age-calculator.html',
@@ -18,20 +19,35 @@ var CORE_ASSETS = [
   './ethiopian-baby-names.html',
   './resources.html',
   './blog.html',
+  './blog/thirteen-months.html',
+  './blog/why-fasika-moves.html',
+  './blog/ethiopian-time.html',
+  './blog/amharic-captions.html',
+  './blog/ethiopian-year-difference.html',
+  './blog/aksum-obelisk-chronology.html',
+  './blog/battle-of-adwa-history.html',
+  './blog/geez-script-history.html',
+  './blog/geez-numerals-history.html',
+  './blog/enkutatash-new-year-traditions.html',
+  './blog/gondar-fasil-ghebbi-era.html',
+  './blog/eat-utc3-vs-solar-time.html',
+  './blog/ethiopian-coffee-jebena-history.html',
+  './blog/meskel-timket-heritage.html',
+  // Legacy article URLs keep existing links working online and offline.
+  './blog-aksum-obelisk-chronology.html',
+  './blog-amharic-captions.html',
+  './blog-battle-of-adwa-history.html',
+  './blog-eat-utc3-vs-solar-time.html',
+  './blog-enkutatash-new-year-traditions.html',
+  './blog-ethiopian-coffee-jebena-history.html',
+  './blog-ethiopian-time.html',
+  './blog-ethiopian-year-difference.html',
+  './blog-geez-numerals-history.html',
+  './blog-geez-script-history.html',
+  './blog-gondar-fasil-ghebbi-era.html',
+  './blog-meskel-timket-heritage.html',
   './blog-thirteen-months.html',
   './blog-why-fasika-moves.html',
-  './blog-ethiopian-time.html',
-  './blog-amharic-captions.html',
-  './blog-ethiopian-year-difference.html',
-  './blog-aksum-obelisk-chronology.html',
-  './blog-battle-of-adwa-history.html',
-  './blog-geez-script-history.html',
-  './blog-geez-numerals-history.html',
-  './blog-enkutatash-new-year-traditions.html',
-  './blog-gondar-fasil-ghebbi-era.html',
-  './blog-eat-utc3-vs-solar-time.html',
-  './blog-ethiopian-coffee-jebena-history.html',
-  './blog-meskel-timket-heritage.html',
   './games.html',
   './games/ethiopia-wordle.html',
   './games/amharic-riddle.html',
@@ -112,7 +128,17 @@ self.addEventListener('fetch', function (event) {
         return res;
       }).catch(function () {
         return caches.match(cachePath).then(function (hit) {
-          return hit || caches.match('./index.html');
+          if (hit) return hit;
+          return caches.match('./404.html').then(function (notFound) {
+            if (notFound) {
+              return new Response(notFound.body, {
+                status: 404,
+                statusText: 'Not Found',
+                headers: notFound.headers
+              });
+            }
+            return caches.match('./index.html');
+          });
         });
       })
     );

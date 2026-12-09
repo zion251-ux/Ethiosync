@@ -22,8 +22,11 @@ GitHub Actions also checks JavaScript syntax with Node.js.
 
 ## SEO and advertising
 - Keep `/` as the homepage canonical; do not add `/index.html` to the sitemap.
-- Every public HTML page must have one canonical sitemap entry with an accurate `lastmod` date.
+- Every indexable HTML page must have one canonical sitemap entry with an accurate `lastmod` date.
+- `404.html` is the custom GitHub Pages error document. Keep it `noindex`, out of the sitemap, and use root-relative assets and links so nested broken URLs render correctly.
 - Article sitemap dates must match their JSON-LD `dateModified` values.
+- Keep articles at `/blog/article-slug.html`, without a `blog-` filename prefix. The legacy root `blog-article-slug.html` documents are `noindex` client/meta redirects that preserve query strings and fragments; keep them unless equivalent server-side 301 redirects are configured.
+- Nested blog assets use `../` paths, and `js/main.js` must retain `blog` in its nested asset-base detection so icons and service-worker registration work.
 - Use `/` for internal homepage links and preserve page-specific titles, descriptions and structured data.
 - The homepage has one asynchronous AdSense loader in `<head>`. Do not add a second inline or delayed loader.
 
