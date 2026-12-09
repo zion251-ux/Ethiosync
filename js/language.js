@@ -349,6 +349,14 @@
       }
       setMeta('property', 'og:locale', 'en_US');
     }
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      var canonicalUrl = new URL(canonical.href, location.origin);
+      if (lang === 'am') canonicalUrl.searchParams.set('lang', 'am');
+      else canonicalUrl.searchParams.delete('lang');
+      canonical.href = canonicalUrl.origin + canonicalUrl.pathname + canonicalUrl.search;
+      setMeta('property', 'og:url', canonical.href);
+    }
   }
   function setMeta(attr, key, value) {
     var el = document.head.querySelector('meta[' + attr + '="' + key + '"]');

@@ -1,5 +1,5 @@
 /* EthioSync Service Worker — caches local shell and tools for offline use; excludes ads and external APIs. */
-var CACHE_VERSION = 'ethiosync-v2026-12-02';
+var CACHE_VERSION = 'ethiosync-v2026-12-09';
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -64,7 +64,8 @@ var CORE_ASSETS = [
   './js/resources.js',
   './images/icons.svg',
   './images/favicon.svg',
-  './images/ethiosync-android.png'
+  './images/ethiosync-android.png',
+  './images/icon-192.png'
 ];
 
 self.addEventListener('install', function (event) {

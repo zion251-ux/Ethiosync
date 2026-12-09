@@ -110,11 +110,12 @@ html[data-theme="dark"] .pill-list .pill{ background:var(--ink-800); }
 }
 .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
-.related-list a{
+.related-list a,.related-list button{
   display:flex; align-items:center; gap:12px; padding:10px 4px; border-radius:10px; transition:.15s ease; font-size:.88rem; font-weight:600;
 }
-.related-list a:hover{ background:var(--paper-dim); padding-left:10px; }
-html[data-theme="dark"] .related-list a:hover{ background:var(--ink-800); }
+.related-list button{ width:100%; border:0; background:transparent; color:inherit; font-family:inherit; text-align:left; cursor:pointer; }
+.related-list a:hover,.related-list button:hover{ background:var(--paper-dim); padding-left:10px; }
+html[data-theme="dark"] .related-list a:hover,html[data-theme="dark"] .related-list button:hover{ background:var(--ink-800); }
 .related-list i{ width:34px; height:34px; border-radius:9px; background:rgba(91,91,246,.1); color:var(--brand-ink); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 html[data-theme="dark"] .related-list i{ background:rgba(139,123,255,.16); color:#c7c3ff; }
 

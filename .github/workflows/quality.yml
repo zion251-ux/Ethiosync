@@ -38,3 +38,6 @@ jobs:
             echo "Checking $file"
             node --check "$file"
           done < <(find . -type f -name '*.js' -not -path './.git/*' -print0)
+
+      - name: Run calendar, finance and inline-script regressions
+        run: node --test tests/regression.test.js
